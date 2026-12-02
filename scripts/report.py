@@ -14,6 +14,7 @@ import subprocess
 import sys
 
 from compare_native import compare, ENGINES
+from readme_charts import update_readme
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOCKS = 5
@@ -156,20 +157,6 @@ def adapter_table(out, names, records):
         "[Full precision](adapter.csv) · [Excluded measurements](exclusions.csv) · [Process records](adapter-records/)\n\n"
         + table + "\n")
 
-    return preview_table(libraries, matrix)
-
-
-def preview_table(libraries, matrix):
-    featured = [
-        ("createSignals", "Create signals"),
-        ("diamond", "Diamond graph"),
-        ("reorder 100", "Reverse 100 inputs"),
-        ("repeatedBatchWrites 100", "Batch 100 writes"),
-        ("projectedField rare 100", "Shared field, 100 readers"),
-    ]
-    return markdown_table(["Library", *(title for _, title in featured)],
-                          [[e, *(matrix[n][i] for n, _ in featured)] for i, e in enumerate(libraries)])
-
 
 def native_table(out, work, names):
     native = work / "direct"
@@ -203,14 +190,11 @@ def native_table(out, work, names):
         "A negative change means A was faster. "
         "[Pairwise comparisons](native-pairs.csv) · [Process records](native-records/)\n\n" + table + "\n")
 
-    return preview_table(libraries, {name: [f"{values[e][i]:.3g}" for e in libraries]
-                                     for i, name in enumerate(names)})
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "results/local")
-    parser.add_argument("--update-readme", action="store_true", help="replace the example table in the repository README")
+    parser.add_argument("--update-readme", action="store_true", help="update the charts in the repository README")
     args = parser.parse_args()
     if args.update_readme and args.output.resolve() != ROOT / "results/published":
         parser.error("use --output results/published when updating the README")
@@ -224,17 +208,10 @@ def main():
     work = out / ".build"
     work.mkdir(exist_ok=True)
     names, records = get_records(out, work)
-    adapter_preview = adapter_table(out, names, records)
-    native_preview = native_table(out, work, names)
+    adapter_table(out, names, records)
+    native_table(out, work, names)
     if args.update_readme:
-        readme = ROOT / "README.md"
-        text = readme.read_text()
-        for marker, preview in [("adapter", adapter_preview), ("native", native_preview)]:
-            start, end = f"<!-- {marker}:start -->", f"<!-- {marker}:end -->"
-            before, remainder = text.split(start, 1)
-            _, after = remainder.split(end, 1)
-            text = before + start + "\n\n" + preview + "\n\n" + end + after
-        readme.write_text(text)
+        update_readme(out)
     print(f"Validated all {len(names)} workloads. See {out / 'adapters.md'} and {out / 'native.md'}.")
 
 
