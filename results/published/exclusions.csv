@@ -1,0 +1,28 @@
+workload,library,status,reason
+unstable,r3,failed check,Assertion failed: unstable: expected 40 after writing 1
+2-10x5 - lazy80%,r3,failed check,"failed check: expected 3480000 computations, got 8400000"
+2-10x5 - lazy80%,s-js,failed check,"failed check: expected 3480000 computations, got 8400000"
+2-10x5 - lazy80%,SolidJS,failed check,"failed check: expected 3480000 computations, got 8400000"
+2-10x5 - lazy80%,x-reactivity,failed check,"failed check: expected 3480000 computations, got 8400000"
+6-10x10 - dyn25% - lazy80%,r3,failed check,"failed check: expected 1155000 computations, got 1290000"
+6-10x10 - dyn25% - lazy80%,s-js,failed check,"failed check: expected 1155000 computations, got 1290000"
+6-10x10 - dyn25% - lazy80%,SolidJS,failed check,"failed check: expected 1155000 computations, got 1290000"
+6-10x10 - dyn25% - lazy80%,x-reactivity,failed check,"failed check: expected 1155000 computations, got 1290000"
+replaceEffect dispose first,r3,unsupported,individual effect disposal unavailable
+replaceEffect dispose first,Reactively,unsupported,individual effect disposal unavailable
+replaceEffect create first,r3,unsupported,individual effect disposal unavailable
+replaceEffect create first,Reactively,unsupported,individual effect disposal unavailable
+effectChurn write after dispose 100,r3,unsupported,individual effect disposal unavailable
+effectChurn write after dispose 100,Reactively,unsupported,individual effect disposal unavailable
+effectChurn write before dispose 100,r3,unsupported,individual effect disposal unavailable
+effectChurn write before dispose 100,Reactively,unsupported,individual effect disposal unavailable
+effectChurn write after dispose 10000,r3,unsupported,individual effect disposal unavailable
+effectChurn write after dispose 10000,Reactively,unsupported,individual effect disposal unavailable
+effectChurn write before dispose 10000,r3,unsupported,individual effect disposal unavailable
+effectChurn write before dispose 10000,Reactively,unsupported,individual effect disposal unavailable
+writesAfterChurn 100,r3,unsupported,individual effect disposal unavailable
+writesAfterChurn 100,Reactively,unsupported,individual effect disposal unavailable
+writesAfterChurn 10000,r3,unsupported,individual effect disposal unavailable
+writesAfterChurn 10000,Reactively,unsupported,individual effect disposal unavailable
+repeatedBatchWrites 100,s-js,unsupported,conflicting writes in one batch unsupported
+repeatedBatchWrites 10000,s-js,unsupported,conflicting writes in one batch unsupported

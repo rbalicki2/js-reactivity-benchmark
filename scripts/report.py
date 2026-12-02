@@ -142,11 +142,11 @@ def adapter_table(out, names, records):
             cells.append(cell)
         matrix[name] = cells
     with (out / "adapter.csv").open("w") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["workload", "library", "median_ms", "status"])
         w.writerows(rows)
     with (out / "exclusions.csv").open("w") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["workload", "library", "status", "reason"])
         w.writerows(exclusions)
     table = markdown_table(["Workload (ms)", *libraries], [[name, *cells] for name, cells in matrix.items()])

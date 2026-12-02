@@ -1,6 +1,6 @@
 # `@isograph/pico-js`
 
-The benchmark installs Pico from this directory. The TypeScript files in `src/` match `libs/pico-js/src/` at commit `3bcb36a92e9c8d7b94fe0d200c504d5b4d3f92e2` in `isographlabs/isograph`. The package layout comes from Patryk Walach's adapter at commit `7814ee02edf6c7e069a211417316cd03d81bee64` in `PatrykWalach/js-reactivity-benchmark`.
+The benchmark installs Pico from this directory. The TypeScript files in `src/` match `libs/pico-js/src/` at [Isograph commit `86857fd57`](https://github.com/isographlabs/isograph/tree/86857fd57b3688b05498b0bd60b9b47369ee6575/libs/pico-js/src). The package layout comes from Patryk Walach's adapter at commit `7814ee02edf6c7e069a211417316cd03d81bee64` in `PatrykWalach/js-reactivity-benchmark`.
 
 The adapter passes the current computation to Pico when it reads a dependency. A repeated top-level read retains the computation until cleanup. A one-time read calls `readDerivedOutsideComputation` without retaining it. A value listener attaches directly to the computation with `retainDerivedNode`. Each effect runs in a retained computation and discards the effect function's return value. Disposing an individual effect releases its retain.
 

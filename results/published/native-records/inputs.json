@@ -1,0 +1,43 @@
+{
+  "engines": {
+    "alien-signals": "07f650da9b8353b4c3a2c52ce87c8d28ed89e5d98bc2a3f474ee518e957a3d5e",
+    "pico-js": "4271813e5d20e1be8de0d15e8d606dff22b10b84cb8baf22bfdda2f84982b22b",
+    "preact-signals": "5948e22f287047d9277ec786f2ac76326af314d65cf6860fed6bc504e6d8dc16"
+  },
+  "lockfile_sha256": "b97891e7a8376d48c5c8db450f8970056577f74cb6520da84a494c11775db15f",
+  "node": "v24.12.0",
+  "orders": [
+    [
+      "pico-js",
+      "alien-signals",
+      "preact-signals"
+    ],
+    [
+      "pico-js",
+      "preact-signals",
+      "alien-signals"
+    ],
+    [
+      "alien-signals",
+      "pico-js",
+      "preact-signals"
+    ],
+    [
+      "alien-signals",
+      "preact-signals",
+      "pico-js"
+    ],
+    [
+      "preact-signals",
+      "pico-js",
+      "alien-signals"
+    ],
+    [
+      "preact-signals",
+      "alien-signals",
+      "pico-js"
+    ]
+  ],
+  "pico_entry_sha256": "aa0b06800b95c28c4dff849e9c13f459ca39bd88eaca82fe794786248e95613d",
+  "worker_sha256": "ace28b46f9379a1a0204eeda53b53c5a7e62c1fdeea362b8eb7239cb77d63597"
+}

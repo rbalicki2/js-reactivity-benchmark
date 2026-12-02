@@ -1,11 +1,20 @@
-import { flushState } from '../batch/flush-state';
-import { UNCOMPUTED, DIRTY, MAYBE_DIRTY, CLEAN, HAS_CALLBACK } from '../state';
-import { type Edge, moveEdgeBeforeKnownMarkedDependents } from './edges';
+import { refreshQueue } from '../batch/flush';
+import {
+  UNCOMPUTED,
+  DIRTY,
+  MAYBE_DIRTY,
+  CLEAN,
+  HAS_CALLBACK,
+  CHANGED,
+  UNCHANGED,
+} from '../state';
+import { recordChangedNode } from '../batch/notifications';
 import type { MutableDerivedNode } from './nodes';
+import { type Edge, moveEdgeBeforeKnownMarkedDependents } from './edges';
 import {
   computeInitialDerivedValue,
-  recomputeCallbackNodeDuringFlush,
   recomputeValueAndMarkDependents,
+  recomputeAndQueueAffectedDependents,
 } from './recompute';
 
 /**
@@ -20,31 +29,43 @@ export function getCurrentDerivedValue<TValue>(
     case CLEAN:
       return node.value;
     case DIRTY:
-      return recomputeDirtyNodeForRead(node);
+      return node.callbackState === HAS_CALLBACK
+        ? getCurrentValueForNodeWithCallback(node)
+        : recomputeValueAndMarkDependents(node);
     case MAYBE_DIRTY:
-      return verifyDerivedDependencies(node) === CLEAN
-        ? node.value
-        : recomputeDirtyNodeForRead(node);
+      return node.callbackState === HAS_CALLBACK
+        ? getCurrentValueForNodeWithCallback(node)
+        : getValueAfterVerifyingDependencies(node);
     case UNCOMPUTED:
       return computeInitialDerivedValue(node);
   }
 }
 
-function recomputeDirtyNodeForRead<TValue>(
+function getValueAfterVerifyingDependencies<TValue>(
   node: MutableDerivedNode<TValue>,
 ): TValue {
-  return node.callbackState === HAS_CALLBACK
-    ? recomputeDirtyCallbackNodeForRead(node)
-    : recomputeValueAndMarkDependents(node);
+  return verifyDerivedDependencies(node) === DIRTY
+    ? recomputeValueAndMarkDependents(node)
+    : node.value;
 }
 
-function recomputeDirtyCallbackNodeForRead<TValue>(
+/**
+ * During a flush, use the active queue so this read can record a change
+ * and queue downstream nodes that need refreshing. Outside a flush,
+ * a node can still be `MAYBE_DIRTY` after an input kept its value. A read
+ * verifies that input before deciding whether to rerun the node.
+ */
+function getCurrentValueForNodeWithCallback<TValue>(
   node: MutableDerivedNode<TValue>,
 ): TValue {
-  const queue = flushState.refreshQueue;
-  return queue === undefined
+  const queue = refreshQueue;
+  if (queue !== undefined) {
+    refreshNodeAndRecordChange(queue, node);
+    return node.value;
+  }
+  return node.status === DIRTY
     ? recomputeValueAndMarkDependents(node)
-    : recomputeCallbackNodeDuringFlush(queue, node);
+    : getValueAfterVerifyingDependencies(node);
 }
 
 /**
@@ -60,7 +81,7 @@ function recomputeDirtyCallbackNodeForRead<TValue>(
  * checking. A's rerun will read the inputs it needs. If both inputs kept
  * their values, A becomes CLEAN and keeps its cached value.
  */
-export function verifyDerivedDependencies(
+function verifyDerivedDependencies(
   requestedNode: MutableDerivedNode<unknown>,
 ): typeof DIRTY | typeof CLEAN {
   let savedReaderEdges: Array<Edge<MutableDerivedNode<unknown>>> | undefined;
@@ -74,22 +95,10 @@ export function verifyDerivedDependencies(
       if (derivedInput.firstKnownMarkedDependentEdge !== undefined) {
         moveEdgeBeforeKnownMarkedDependents(nextInputEdge);
       }
-      const inputStatus = derivedInput.status;
-      if (inputStatus === CLEAN) {
-        nextInputEdge = nextInputEdge.nextDependencyEdge;
-        continue;
-      }
-      if (inputStatus === DIRTY) {
-        // Refresh B1 for its effect on A's status. A needs to rerun only
-        // if B1 or another direct input changed during that refresh.
-        recomputeDirtyNodeForRead(derivedInput);
-      } else if (derivedInput.callbackState === HAS_CALLBACK) {
-        // A linked input has already been computed and cannot be disposed
-        // while this edge exists. The remaining status is MAYBE_DIRTY.
-        if (verifyDerivedDependencies(derivedInput) === DIRTY) {
-          recomputeDirtyCallbackNodeForRead(derivedInput);
-        }
-      } else {
+      if (
+        derivedInput.status === MAYBE_DIRTY &&
+        derivedInput.callbackState !== HAS_CALLBACK
+      ) {
         // To get back to A, we need this exact edge and its nextDependencyEdge.
         // Both links below belong to B1's list of reader edges. If both are
         // undefined, A → B1 is the only edge and B1.firstDependent gives it
@@ -104,6 +113,11 @@ export function verifyDerivedDependencies(
         nodeBeingVerified = derivedInput;
         nextInputEdge = derivedInput.firstDerivedDependency;
         continue; // Check B1's own inputs before deciding whether A must run.
+      }
+      if (derivedInput.status !== CLEAN) {
+        // A changed input marks this reader DIRTY. Verification only needs
+        // that status, so it discards the value returned by the read.
+        getCurrentDerivedValue(derivedInput);
       }
       if (nodeBeingVerified.status !== DIRTY) {
         // No input marked A dirty during the refresh. Check B2.
@@ -159,5 +173,41 @@ export function verifyDerivedDependencies(
       // whether the next reader up also needs to run.
       recomputeValueAndMarkDependents(nodeBeingVerified);
     }
+  }
+}
+
+export function refreshNodeAndRecordChange(
+  flushQueue: Array<MutableDerivedNode<unknown>>,
+  node: MutableDerivedNode<unknown>,
+): void {
+  const result = refreshNodeIfItHasCallback(flushQueue, node);
+  if (result === CHANGED) {
+    recordChangedNode(node);
+  }
+}
+
+type RefreshResult = typeof CHANGED | typeof UNCHANGED;
+
+function refreshNodeIfItHasCallback(
+  flushQueue: Array<MutableDerivedNode<unknown>>,
+  node: MutableDerivedNode<unknown>,
+): RefreshResult {
+  if (node.callbackState !== HAS_CALLBACK) {
+    return UNCHANGED;
+  }
+  switch (node.status) {
+    case DIRTY:
+      return recomputeAndQueueAffectedDependents(flushQueue, node);
+    case MAYBE_DIRTY:
+      return verifyDerivedDependencies(node) === DIRTY
+        ? recomputeAndQueueAffectedDependents(flushQueue, node)
+        : UNCHANGED;
+    // Internal invariant: a `CLEAN` node on the flush queue was recomputed after
+    // marking put it there, by a pull or by an earlier entry of the same node.
+    // A node that reaches this switch has a callback, so it is retained and never
+    // `UNCOMPUTED`.
+    case CLEAN:
+    case UNCOMPUTED:
+      return UNCHANGED;
   }
 }

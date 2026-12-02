@@ -27,7 +27,7 @@ def report(out, names, records, engines, orders):
     report_path = out / "comparison.csv"
     pending = report_path.with_suffix(".tmp")
     with pending.open("w") as f:
-        table = csv.writer(f)
+        table = csv.writer(f, lineterminator="\n")
         table.writerow(["workload", "library_a", "library_b", "a_median_ms", "b_median_ms",
                         "change_a_vs_b_percent", "paired_95_low", "paired_95_high"])
         for i, name in enumerate(names):

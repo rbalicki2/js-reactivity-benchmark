@@ -1,6 +1,5 @@
-import { recordChangedNode } from '../batch/notifications';
 import { addToCleanupQueue } from '../disposal/cleanup';
-import { CLEAN } from '../state';
+import { CHANGED, CLEAN, UNCHANGED } from '../state';
 import {
   type Edge,
   removeEdgeFromDerivedDependents,
@@ -107,21 +106,22 @@ function unlinkRemainingDerivedDependencies(
 }
 
 /**
- * The flush loop and nested reads of dirty nodes with callbacks share this
- * path. If its value changes, queue affected readers and record
- * the node so its callbacks run after the refresh phase.
+ * A downstream node with a callback can be waiting for this result. If it
+ * changes, `markDependentsOfChangedDerivedNode` queues those readers for refresh. Returning
+ * `CHANGED` tells `refreshNodeAndRecordChange` to record this node for notification.
  */
-export function recomputeCallbackNodeDuringFlush<TValue>(
+export function recomputeAndQueueAffectedDependents(
   flushQueue: Array<MutableDerivedNode<unknown>>,
-  node: MutableDerivedNode<TValue>,
-): TValue {
+  node: MutableDerivedNode<unknown>,
+): typeof CHANGED | typeof UNCHANGED {
   const previous = node.value;
   const value = rerunComputationAndUpdateDependencies(node, previous);
-  if (value === previous) return previous;
+  if (value === previous) {
+    return UNCHANGED;
+  }
   node.value = value;
   if (node.firstDependent !== undefined) {
     markDependentsOfChangedDerivedNode(flushQueue, node);
   }
-  recordChangedNode(node);
-  return value;
+  return CHANGED;
 }

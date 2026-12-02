@@ -1,11 +1,13 @@
 import { disposeMarkedUnneededNodes } from '../disposal/cleanup';
 import { markedUnneededCount } from '../graph/marking';
 import type { MutableDerivedNode } from '../graph/nodes';
-import { verifyDerivedDependencies } from '../graph/pull';
-import { recomputeCallbackNodeDuringFlush } from '../graph/recompute';
-import { CLEAN, MAYBE_DIRTY, FLUSH_IDLE, FLUSH_RUNNING } from '../state';
+import { refreshNodeAndRecordChange } from '../graph/pull';
+import { FLUSH_IDLE, FLUSH_RUNNING } from '../state';
 import { notifyRetainsOfChangedNodes } from './notifications';
-import { flushState } from './flush-state';
+
+type FlushState = typeof FLUSH_IDLE | typeof FLUSH_RUNNING;
+
+export let flushState: FlushState = FLUSH_IDLE;
 
 /**
  * Guarantee: every `onChange` runs after the flush has refreshed every node
@@ -18,22 +20,31 @@ import { flushState } from './flush-state';
 export function refreshQueuedNodesAndNotifyCallbacks(
   flushQueue: Array<MutableDerivedNode<unknown>>,
 ): void {
-  flushState.phase = FLUSH_RUNNING;
-  flushState.refreshQueue = flushQueue;
-  // Marking only queues nodes with a callback. They stay retained throughout
-  // refresh. A nested pull can refresh an entry early or append more readers.
-  for (let index = 0; index < flushQueue.length; index += 1) {
-    const node = flushQueue[index]!;
-    const status = node.status;
-    if (status === CLEAN) continue;
-    if (status === MAYBE_DIRTY && verifyDerivedDependencies(node) === CLEAN)
-      continue;
-    recomputeCallbackNodeDuringFlush(flushQueue, node);
-  }
-  flushState.refreshQueue = undefined;
+  flushState = FLUSH_RUNNING;
+  refreshNodesInFlushQueue(flushQueue);
   if (markedUnneededCount > 0) {
     disposeMarkedUnneededNodes();
   }
   notifyRetainsOfChangedNodes();
-  flushState.phase = FLUSH_IDLE;
+  flushState = FLUSH_IDLE;
+}
+
+/**
+ * While the flush refreshes A, A's computation can read B before B's turn
+ * in the queue. That read refreshes B immediately. If B changes, the pull
+ * uses this same queue for B's affected readers and records B for notification.
+ * The refresh loop clears this reference before callbacks run.
+ */
+export let refreshQueue: Array<MutableDerivedNode<unknown>> | undefined;
+
+function refreshNodesInFlushQueue(
+  flushQueue: Array<MutableDerivedNode<unknown>>,
+): void {
+  refreshQueue = flushQueue;
+  // Refresh can append downstream callbacks. Read the current length so
+  // every queued node has its final value before the first notification.
+  for (let index = 0; index < flushQueue.length; index += 1) {
+    refreshNodeAndRecordChange(flushQueue, flushQueue[index]!);
+  }
+  refreshQueue = undefined;
 }

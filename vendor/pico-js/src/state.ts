@@ -23,6 +23,9 @@ export const MARKED_BEYOND = 1;
 export const SCAN_SEEN = 2;
 export const ALL_TRAVERSAL_FLAGS = 3; // MARKED_BEYOND | SCAN_SEEN
 
+export const CHANGED = 0;
+export const UNCHANGED = 1;
+
 export const FLUSH_IDLE = 0;
 export const FLUSH_RUNNING = 1;
 

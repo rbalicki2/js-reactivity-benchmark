@@ -1,0 +1,856 @@
+workload,library,median_ms,status
+createSignals,Alien Signals,0.6967499999999944,ok
+createSignals,amadeus-it-group/tansu,3.317458000000002,ok
+createSignals,Angular Signals,6.5067499999999825,ok
+createSignals,Compostate,7.908541999999997,ok
+createSignals,MobX,8.554541999999998,ok
+createSignals,pico-js,1.5412079999999975,ok
+createSignals,Pota,2.856459000000001,ok
+createSignals,Preact Signals,0.6546249999999958,ok
+createSignals,r3,0.7773750000000064,ok
+createSignals,Reactively,0.7999169999999935,ok
+createSignals,s-js,1.8682919999999967,ok
+createSignals,SolidJS,2.778416000000007,ok
+createSignals,Svelte v5,0.6614590000000078,ok
+createSignals,Vue,1.2062909999999931,ok
+createSignals,x-reactivity,7.188165999999995,ok
+createComputations,Alien Signals,26.61270800000014,ok
+createComputations,amadeus-it-group/tansu,246.329333999999,ok
+createComputations,Angular Signals,297.28341699999885,ok
+createComputations,Compostate,187.89458199999996,ok
+createComputations,MobX,343.079416,ok
+createComputations,pico-js,39.20779099999993,ok
+createComputations,Pota,133.52345799999975,ok
+createComputations,Preact Signals,45.63537500000007,ok
+createComputations,r3,12.810165000000083,ok
+createComputations,Reactively,18.400458000002573,ok
+createComputations,s-js,64.21445700000004,ok
+createComputations,SolidJS,113.39020900000017,ok
+createComputations,Svelte v5,78.57516799999996,ok
+createComputations,Vue,80.78445800000003,ok
+createComputations,x-reactivity,162.06904300000082,ok
+updateSignals,Alien Signals,245.1408760000004,ok
+updateSignals,amadeus-it-group/tansu,834.737750000002,ok
+updateSignals,Angular Signals,398.6616669999985,ok
+updateSignals,Compostate,804.4475830000001,ok
+updateSignals,MobX,1230.1098349999984,ok
+updateSignals,pico-js,173.62687399999982,ok
+updateSignals,Pota,472.94004100000075,ok
+updateSignals,Preact Signals,203.68204300000002,ok
+updateSignals,r3,154.21887500000003,ok
+updateSignals,Reactively,245.74474799999734,ok
+updateSignals,s-js,324.9331239999999,ok
+updateSignals,SolidJS,466.5527079999997,ok
+updateSignals,Svelte v5,515.5566670000007,ok
+updateSignals,Vue,303.5707500000001,ok
+updateSignals,x-reactivity,906.0082489999932,ok
+avoidablePropagation,Alien Signals,76.21274999999969,ok
+avoidablePropagation,amadeus-it-group/tansu,133.18333300000086,ok
+avoidablePropagation,Angular Signals,142.86508299999878,ok
+avoidablePropagation,Compostate,142.40250000000015,ok
+avoidablePropagation,MobX,268.6045830000003,ok
+avoidablePropagation,pico-js,78.13341700000001,ok
+avoidablePropagation,Pota,138.77024999999958,ok
+avoidablePropagation,Preact Signals,81.37295900000026,ok
+avoidablePropagation,r3,139.91183300000012,ok
+avoidablePropagation,Reactively,101.09987499999988,ok
+avoidablePropagation,s-js,131.69074999999975,ok
+avoidablePropagation,SolidJS,140.34829200000058,ok
+avoidablePropagation,Svelte v5,204.78691600000093,ok
+avoidablePropagation,Vue,117.25174999999945,ok
+avoidablePropagation,x-reactivity,188.9758750000001,ok
+broadPropagation,Alien Signals,67.7158329999993,ok
+broadPropagation,amadeus-it-group/tansu,197.98116700000173,ok
+broadPropagation,Angular Signals,166.56820799999878,ok
+broadPropagation,Compostate,460.7220829999969,ok
+broadPropagation,MobX,482.5457499999975,ok
+broadPropagation,pico-js,58.41541700000016,ok
+broadPropagation,Pota,199.51316600000064,ok
+broadPropagation,Preact Signals,71.56758399999944,ok
+broadPropagation,r3,57.604583000000275,ok
+broadPropagation,Reactively,88.08558400000038,ok
+broadPropagation,s-js,96.54724999999962,ok
+broadPropagation,SolidJS,190.4349999999995,ok
+broadPropagation,Svelte v5,144.89300000000003,ok
+broadPropagation,Vue,107.55679099999998,ok
+broadPropagation,x-reactivity,332.971207999999,ok
+deepPropagation,Alien Signals,29.88195799999994,ok
+deepPropagation,amadeus-it-group/tansu,66.2143329999999,ok
+deepPropagation,Angular Signals,71.83137499999975,ok
+deepPropagation,Compostate,175.73179200000232,ok
+deepPropagation,MobX,169.34316700000272,ok
+deepPropagation,pico-js,23.25500000000011,ok
+deepPropagation,Pota,76.23112500000025,ok
+deepPropagation,Preact Signals,29.174833000000035,ok
+deepPropagation,r3,24.591749999999593,ok
+deepPropagation,Reactively,37.58208400000149,ok
+deepPropagation,s-js,37.9681670000009,ok
+deepPropagation,SolidJS,75.54095799999959,ok
+deepPropagation,Svelte v5,59.974834000000556,ok
+deepPropagation,Vue,46.19666599999982,ok
+deepPropagation,x-reactivity,103.90491699999984,ok
+diamond,Alien Signals,63.47858300000007,ok
+diamond,amadeus-it-group/tansu,114.73579099999915,ok
+diamond,Angular Signals,116.14987500000097,ok
+diamond,Compostate,261.0361249999987,ok
+diamond,MobX,267.1342079999995,ok
+diamond,pico-js,59.33295799999996,ok
+diamond,Pota,126.36704199999986,ok
+diamond,Preact Signals,67.60895899999923,ok
+diamond,r3,106.26520900000014,ok
+diamond,Reactively,79.10445800000161,ok
+diamond,s-js,84.1982079999998,ok
+diamond,SolidJS,135.07274999999936,ok
+diamond,Svelte v5,150.55191599999853,ok
+diamond,Vue,88.62766700000066,ok
+diamond,x-reactivity,221.75695799999812,ok
+mux,Alien Signals,60.031833000000006,ok
+mux,amadeus-it-group/tansu,139.70937500000218,ok
+mux,Angular Signals,115.21316699999988,ok
+mux,Compostate,129.79091699999844,ok
+mux,MobX,213.8800839999967,ok
+mux,pico-js,59.15850000000046,ok
+mux,Pota,115.04383299999972,ok
+mux,Preact Signals,65.27620800000022,ok
+mux,r3,47.624165999999605,ok
+mux,Reactively,77.89545799999905,ok
+mux,s-js,112.21470899999986,ok
+mux,SolidJS,125.62774999999965,ok
+mux,Svelte v5,99.35370799999873,ok
+mux,Vue,118.31033299999945,ok
+mux,x-reactivity,112.46141699999862,ok
+repeatedObservers,Alien Signals,10.988749999999527,ok
+repeatedObservers,amadeus-it-group/tansu,22.538249999997788,ok
+repeatedObservers,Angular Signals,18.444625000000087,ok
+repeatedObservers,Compostate,35.61499999999796,ok
+repeatedObservers,MobX,23.2286249999961,ok
+repeatedObservers,pico-js,10.004832999999962,ok
+repeatedObservers,Pota,27.08374999999978,ok
+repeatedObservers,Preact Signals,9.803791999999703,ok
+repeatedObservers,r3,19.804291999999805,ok
+repeatedObservers,Reactively,16.5523749999993,ok
+repeatedObservers,s-js,20.741166999998313,ok
+repeatedObservers,SolidJS,32.12354100000084,ok
+repeatedObservers,Svelte v5,26.03704199999993,ok
+repeatedObservers,Vue,12.402374999999665,ok
+repeatedObservers,x-reactivity,35.57758399999875,ok
+triangle,Alien Signals,20.6059580000001,ok
+triangle,amadeus-it-group/tansu,38.26912500000253,ok
+triangle,Angular Signals,40.509666999998444,ok
+triangle,Compostate,102.02966699999888,ok
+triangle,MobX,85.38491700000304,ok
+triangle,pico-js,18.70379200000025,ok
+triangle,Pota,38.384665999999925,ok
+triangle,Preact Signals,22.280749999999898,ok
+triangle,r3,26.572583000000122,ok
+triangle,Reactively,24.888917000003858,ok
+triangle,s-js,28.27050000000054,ok
+triangle,SolidJS,51.78349999999955,ok
+triangle,Svelte v5,46.93708399999923,ok
+triangle,Vue,30.06816699999945,ok
+triangle,x-reactivity,69.74858300000051,ok
+unstable,Alien Signals,10.441458000000239,ok
+unstable,amadeus-it-group/tansu,39.72899999999936,ok
+unstable,Angular Signals,32.174542000000656,ok
+unstable,Compostate,50.58795800000007,ok
+unstable,MobX,40.181250000001455,ok
+unstable,pico-js,9.534791000000041,ok
+unstable,Pota,30.765917000000627,ok
+unstable,Preact Signals,11.848250000000917,ok
+unstable,r3,,failed check
+unstable,Reactively,30.328291999998328,ok
+unstable,s-js,27.709915999999794,ok
+unstable,SolidJS,40.25395899999967,ok
+unstable,Svelte v5,31.25920799999949,ok
+unstable,Vue,17.890457999999853,ok
+unstable,x-reactivity,52.87833399999363,ok
+molBench,Alien Signals,12.311999999999898,ok
+molBench,amadeus-it-group/tansu,12.820083999999042,ok
+molBench,Angular Signals,12.718709000000672,ok
+molBench,Compostate,18.676374999999098,ok
+molBench,MobX,13.285499999998137,ok
+molBench,pico-js,12.392249999999876,ok
+molBench,Pota,15.18066699999872,ok
+molBench,Preact Signals,12.526083000000654,ok
+molBench,r3,10.038749999999709,ok
+molBench,Reactively,12.58983299999818,ok
+molBench,s-js,20.07537499999853,ok
+molBench,SolidJS,15.303291000000172,ok
+molBench,Svelte v5,13.001166000000012,ok
+molBench,Vue,27.201042000000598,ok
+molBench,x-reactivity,15.55312500000582,ok
+cellx1000,Alien Signals,3.6870010000002367,ok
+cellx1000,amadeus-it-group/tansu,19.92770799999562,ok
+cellx1000,Angular Signals,13.388167000000976,ok
+cellx1000,Compostate,15.754666000008001,ok
+cellx1000,MobX,25.19700099999318,ok
+cellx1000,pico-js,3.690540000002329,ok
+cellx1000,Pota,15.550459000005503,ok
+cellx1000,Preact Signals,7.94720899999993,ok
+cellx1000,r3,1.685790000002271,ok
+cellx1000,Reactively,6.087291000018013,ok
+cellx1000,s-js,5.935123999999632,ok
+cellx1000,SolidJS,16.275998999994044,ok
+cellx1000,Svelte v5,5.834125000003041,ok
+cellx1000,Vue,16.984624000000622,ok
+cellx1000,x-reactivity,13.567042999988189,ok
+cellx2500,Alien Signals,10.642083999999159,ok
+cellx2500,amadeus-it-group/tansu,87.8105840000062,ok
+cellx2500,Angular Signals,45.983627999994496,ok
+cellx2500,Compostate,43.99112399999285,ok
+cellx2500,MobX,77.77233499998692,ok
+cellx2500,pico-js,12.028788999999051,ok
+cellx2500,Pota,50.19074900000487,ok
+cellx2500,Preact Signals,14.70533300000534,ok
+cellx2500,r3,4.1305000000029395,ok
+cellx2500,Reactively,16.841540999994322,ok
+cellx2500,s-js,16.43466499999704,ok
+cellx2500,SolidJS,53.185752000008506,ok
+cellx2500,Svelte v5,14.874124999998457,ok
+cellx2500,Vue,50.623875000002954,ok
+cellx2500,x-reactivity,27.594123999995645,ok
+2-10x5 - lazy80%,Alien Signals,146.78899999999885,ok
+2-10x5 - lazy80%,amadeus-it-group/tansu,278.36066700000083,ok
+2-10x5 - lazy80%,Angular Signals,316.8352500000001,ok
+2-10x5 - lazy80%,Compostate,863.7536249999976,ok
+2-10x5 - lazy80%,MobX,673.7403340000019,ok
+2-10x5 - lazy80%,pico-js,115.44108400000005,ok
+2-10x5 - lazy80%,Pota,294.41512499999953,ok
+2-10x5 - lazy80%,Preact Signals,147.67383300000074,ok
+2-10x5 - lazy80%,r3,,failed check
+2-10x5 - lazy80%,Reactively,155.0457499999975,ok
+2-10x5 - lazy80%,s-js,,failed check
+2-10x5 - lazy80%,SolidJS,,failed check
+2-10x5 - lazy80%,Svelte v5,332.4722909999982,ok
+2-10x5 - lazy80%,Vue,213.55508399999962,ok
+2-10x5 - lazy80%,x-reactivity,,failed check
+6-10x10 - dyn25% - lazy80%,Alien Signals,104.2604999999985,ok
+6-10x10 - dyn25% - lazy80%,amadeus-it-group/tansu,163.4812910000037,ok
+6-10x10 - dyn25% - lazy80%,Angular Signals,203.12375000000247,ok
+6-10x10 - dyn25% - lazy80%,Compostate,701.3849169999958,ok
+6-10x10 - dyn25% - lazy80%,MobX,394.26479200000176,ok
+6-10x10 - dyn25% - lazy80%,pico-js,73.71470800000134,ok
+6-10x10 - dyn25% - lazy80%,Pota,184.7524169999997,ok
+6-10x10 - dyn25% - lazy80%,Preact Signals,108.18924999999945,ok
+6-10x10 - dyn25% - lazy80%,r3,,failed check
+6-10x10 - dyn25% - lazy80%,Reactively,99.25295800000458,ok
+6-10x10 - dyn25% - lazy80%,s-js,,failed check
+6-10x10 - dyn25% - lazy80%,SolidJS,,failed check
+6-10x10 - dyn25% - lazy80%,Svelte v5,145.02408300000025,ok
+6-10x10 - dyn25% - lazy80%,Vue,150.28891699999986,ok
+6-10x10 - dyn25% - lazy80%,x-reactivity,,failed check
+4-1000x12 - dyn5%,Alien Signals,225.0376670000005,ok
+4-1000x12 - dyn5%,amadeus-it-group/tansu,415.67858400000114,ok
+4-1000x12 - dyn5%,Angular Signals,486.6461249999993,ok
+4-1000x12 - dyn5%,Compostate,1100.2817090000026,ok
+4-1000x12 - dyn5%,MobX,773.0950000000012,ok
+4-1000x12 - dyn5%,pico-js,179.26250000000073,ok
+4-1000x12 - dyn5%,Pota,371.77950000000055,ok
+4-1000x12 - dyn5%,Preact Signals,298.7517909999988,ok
+4-1000x12 - dyn5%,r3,240.3976249999978,ok
+4-1000x12 - dyn5%,Reactively,190.609666999997,ok
+4-1000x12 - dyn5%,s-js,256.32274999999936,ok
+4-1000x12 - dyn5%,SolidJS,475.49375000000146,ok
+4-1000x12 - dyn5%,Svelte v5,376.18199999999706,ok
+4-1000x12 - dyn5%,Vue,378.8397500000028,ok
+4-1000x12 - dyn5%,x-reactivity,473.57274999999936,ok
+25-1000x5,Alien Signals,300.12879200000134,ok
+25-1000x5,amadeus-it-group/tansu,402.6722079999963,ok
+25-1000x5,Angular Signals,637.2160829999993,ok
+25-1000x5,Compostate,1862.301916000004,ok
+25-1000x5,MobX,953.4992500000008,ok
+25-1000x5,pico-js,219.60349999999926,ok
+25-1000x5,Pota,432.8879159999997,ok
+25-1000x5,Preact Signals,373.04091600000174,ok
+25-1000x5,r3,238.6292919999978,ok
+25-1000x5,Reactively,228.71916600000986,ok
+25-1000x5,s-js,458.2236249999987,ok
+25-1000x5,SolidJS,597.5350830000025,ok
+25-1000x5,Svelte v5,423.49904199999946,ok
+25-1000x5,Vue,503.9302499999976,ok
+25-1000x5,x-reactivity,591.7409579999949,ok
+3-5x500,Alien Signals,71.01145899999938,ok
+3-5x500,amadeus-it-group/tansu,143.48441599999933,ok
+3-5x500,Angular Signals,143.9716249999983,ok
+3-5x500,Compostate,526.8080840000039,ok
+3-5x500,MobX,284.9566660000055,ok
+3-5x500,pico-js,69.6940829999985,ok
+3-5x500,Pota,134.76945799999885,ok
+3-5x500,Preact Signals,97.80766700000095,ok
+3-5x500,r3,54.67416700000467,ok
+3-5x500,Reactively,85.8095830000093,ok
+3-5x500,s-js,110.92825000000084,ok
+3-5x500,SolidJS,170.99045800000022,ok
+3-5x500,Svelte v5,143.0726250000007,ok
+3-5x500,Vue,120.95454200000313,ok
+3-5x500,x-reactivity,190.61133400000108,ok
+6-100x15 - dyn50%,Alien Signals,136.81624999999985,ok
+6-100x15 - dyn50%,amadeus-it-group/tansu,210.65545899999415,ok
+6-100x15 - dyn50%,Angular Signals,240.54499999999825,ok
+6-100x15 - dyn50%,Compostate,799.007375000001,ok
+6-100x15 - dyn50%,MobX,436.9421250000014,ok
+6-100x15 - dyn50%,pico-js,116.64524999999958,ok
+6-100x15 - dyn50%,Pota,219.44837499999994,ok
+6-100x15 - dyn50%,Preact Signals,157.32858299999862,ok
+6-100x15 - dyn50%,r3,128.9352920000092,ok
+6-100x15 - dyn50%,Reactively,124.27504199999385,ok
+6-100x15 - dyn50%,s-js,191.92920800000138,ok
+6-100x15 - dyn50%,SolidJS,269.76600000000326,ok
+6-100x15 - dyn50%,Svelte v5,177.2771670000002,ok
+6-100x15 - dyn50%,Vue,191.4794170000023,ok
+6-100x15 - dyn50%,x-reactivity,282.8734590000022,ok
+moveBetweenEffects,Alien Signals,0.06395365731462559,ok
+moveBetweenEffects,amadeus-it-group/tansu,0.12255142063489956,ok
+moveBetweenEffects,Angular Signals,0.13934092888889912,ok
+moveBetweenEffects,Compostate,0.19624076704547572,ok
+moveBetweenEffects,MobX,0.42200657894749094,ok
+moveBetweenEffects,pico-js,0.061205230496452975,ok
+moveBetweenEffects,Pota,0.11684126984126787,ok
+moveBetweenEffects,Preact Signals,0.06555706521739131,ok
+moveBetweenEffects,r3,13.152166666666744,ok
+moveBetweenEffects,Reactively,0.12221362708335921,ok
+moveBetweenEffects,s-js,0.07294434313725301,ok
+moveBetweenEffects,SolidJS,0.1089875000000185,ok
+moveBetweenEffects,Svelte v5,0.3266098454545334,ok
+moveBetweenEffects,Vue,0.09999221171171672,ok
+moveBetweenEffects,x-reactivity,0.3598039473684223,ok
+replaceEffect dispose first,Alien Signals,0.032191089859852605,ok
+replaceEffect dispose first,amadeus-it-group/tansu,0.02063468129770849,ok
+replaceEffect dispose first,Angular Signals,0.16487500000001618,ok
+replaceEffect dispose first,Compostate,0.08594300714285055,ok
+replaceEffect dispose first,MobX,0.23361131840795846,ok
+replaceEffect dispose first,pico-js,0.016245785675233094,ok
+replaceEffect dispose first,Pota,0.0616585162037053,ok
+replaceEffect dispose first,Preact Signals,0.036269701086955985,ok
+replaceEffect dispose first,r3,,unsupported
+replaceEffect dispose first,Reactively,,unsupported
+replaceEffect dispose first,s-js,0.039998422485206055,ok
+replaceEffect dispose first,SolidJS,0.06536189648437585,ok
+replaceEffect dispose first,Svelte v5,0.2782694875621842,ok
+replaceEffect dispose first,Vue,0.042017674180327,ok
+replaceEffect dispose first,x-reactivity,0.17293563461540684,ok
+replaceEffect create first,Alien Signals,0.022334621756484496,ok
+replaceEffect create first,amadeus-it-group/tansu,0.022060705960265842,ok
+replaceEffect create first,Angular Signals,0.1573971994301847,ok
+replaceEffect create first,Compostate,0.09469435225376056,ok
+replaceEffect create first,MobX,0.1582655813008165,ok
+replaceEffect create first,pico-js,0.014574963235294598,ok
+replaceEffect create first,Pota,0.06439944852941955,ok
+replaceEffect create first,Preact Signals,0.03194369894982409,ok
+replaceEffect create first,r3,,unsupported
+replaceEffect create first,Reactively,,unsupported
+replaceEffect create first,s-js,0.0388742581602402,ok
+replaceEffect create first,SolidJS,0.06194010851418633,ok
+replaceEffect create first,Svelte v5,0.25583093415637304,ok
+replaceEffect create first,Vue,0.0379894820846884,ok
+replaceEffect create first,x-reactivity,0.12988977257524817,ok
+hideAndShow,Alien Signals,0.0853822408536494,ok
+hideAndShow,amadeus-it-group/tansu,0.1463971173184418,ok
+hideAndShow,Angular Signals,0.21325337500002206,ok
+hideAndShow,Compostate,0.1937638089887136,ok
+hideAndShow,MobX,0.5180800158730505,ok
+hideAndShow,pico-js,0.09565589406779278,ok
+hideAndShow,Pota,0.15125558169933762,ok
+hideAndShow,Preact Signals,0.08353696174863333,ok
+hideAndShow,r3,23.165222333331865,ok
+hideAndShow,Reactively,0.15566488095237652,ok
+hideAndShow,s-js,0.09273389830509046,ok
+hideAndShow,SolidJS,0.13737318125004094,ok
+hideAndShow,Svelte v5,0.5159565774647233,ok
+hideAndShow,Vue,0.12866692948717592,ok
+hideAndShow,x-reactivity,0.531004337662326,ok
+effectChurn write after dispose 100,Alien Signals,0.11355464359862755,ok
+effectChurn write after dispose 100,amadeus-it-group/tansu,0.10946021767242577,ok
+effectChurn write after dispose 100,Angular Signals,0.7315901636364288,ok
+effectChurn write after dispose 100,Compostate,33.344971500000135,ok
+effectChurn write after dispose 100,MobX,0.5844662162161438,ok
+effectChurn write after dispose 100,pico-js,0.07707337373738035,ok
+effectChurn write after dispose 100,Pota,0.29117187500006286,ok
+effectChurn write after dispose 100,Preact Signals,0.1427674527026898,ok
+effectChurn write after dispose 100,r3,,unsupported
+effectChurn write after dispose 100,Reactively,,unsupported
+effectChurn write after dispose 100,s-js,0.1887877799999842,ok
+effectChurn write after dispose 100,SolidJS,0.2747101578947638,ok
+effectChurn write after dispose 100,Svelte v5,0.26235307518800255,ok
+effectChurn write after dispose 100,Vue,0.15354230268198518,ok
+effectChurn write after dispose 100,x-reactivity,0.33858993069293547,ok
+effectChurn write before dispose 100,Alien Signals,0.14923408018867637,ok
+effectChurn write before dispose 100,amadeus-it-group/tansu,0.15478944680851667,ok
+effectChurn write before dispose 100,Angular Signals,0.8850037111111709,ok
+effectChurn write before dispose 100,Compostate,31.60956785714287,ok
+effectChurn write before dispose 100,MobX,0.9054785454544331,ok
+effectChurn write before dispose 100,pico-js,0.07945155254237145,ok
+effectChurn write before dispose 100,Pota,0.3796696428571089,ok
+effectChurn write before dispose 100,Preact Signals,0.19640289516129059,ok
+effectChurn write before dispose 100,r3,,unsupported
+effectChurn write before dispose 100,Reactively,,unsupported
+effectChurn write before dispose 100,s-js,0.2536105371900778,ok
+effectChurn write before dispose 100,SolidJS,0.3745203076922245,ok
+effectChurn write before dispose 100,Svelte v5,0.36075674285713744,ok
+effectChurn write before dispose 100,Vue,0.21806963636362098,ok
+effectChurn write before dispose 100,x-reactivity,0.5369406515151653,ok
+effectChurn write after dispose 10000,Alien Signals,1.0940844102563763,ok
+effectChurn write after dispose 10000,amadeus-it-group/tansu,1.0890864499999224,ok
+effectChurn write after dispose 10000,Angular Signals,199.18299999999908,ok
+effectChurn write after dispose 10000,Compostate,19.285383400000864,ok
+effectChurn write after dispose 10000,MobX,9.840033200001926,ok
+effectChurn write after dispose 10000,pico-js,0.7311566296296709,ok
+effectChurn write after dispose 10000,Pota,3.7246342222222464,ok
+effectChurn write after dispose 10000,Preact Signals,1.4348083333333004,ok
+effectChurn write after dispose 10000,r3,,unsupported
+effectChurn write after dispose 10000,Reactively,,unsupported
+effectChurn write after dispose 10000,s-js,1.961506250000093,ok
+effectChurn write after dispose 10000,SolidJS,3.1183631428570413,ok
+effectChurn write after dispose 10000,Svelte v5,9.323416600000929,ok
+effectChurn write after dispose 10000,Vue,1.596334821428562,ok
+effectChurn write after dispose 10000,x-reactivity,3.784620799998811,ok
+effectChurn write before dispose 10000,Alien Signals,1.5804321111111979,ok
+effectChurn write before dispose 10000,amadeus-it-group/tansu,1.8813214285716338,ok
+effectChurn write before dispose 10000,Angular Signals,195.02111133333528,ok
+effectChurn write before dispose 10000,Compostate,19.709833500004606,ok
+effectChurn write before dispose 10000,MobX,11.713697999999567,ok
+effectChurn write before dispose 10000,pico-js,0.7791904642857455,ok
+effectChurn write before dispose 10000,Pota,5.343916714286024,ok
+effectChurn write before dispose 10000,Preact Signals,1.9803731363636787,ok
+effectChurn write before dispose 10000,r3,,unsupported
+effectChurn write before dispose 10000,Reactively,,unsupported
+effectChurn write before dispose 10000,s-js,2.7469666666666552,ok
+effectChurn write before dispose 10000,SolidJS,4.273741699999664,ok
+effectChurn write before dispose 10000,Svelte v5,10.320406249998996,ok
+effectChurn write before dispose 10000,Vue,2.599796875000038,ok
+effectChurn write before dispose 10000,x-reactivity,7.008923500000189,ok
+writesAfterChurn 0,Alien Signals,0.003998229494538033,ok
+writesAfterChurn 0,amadeus-it-group/tansu,0.010930118336397206,ok
+writesAfterChurn 0,Angular Signals,0.017553727012521763,ok
+writesAfterChurn 0,Compostate,0.016647893833629357,ok
+writesAfterChurn 0,MobX,0.03503711485643592,ok
+writesAfterChurn 0,pico-js,0.007188042492211892,ok
+writesAfterChurn 0,Pota,0.005235744750000776,ok
+writesAfterChurn 0,Preact Signals,0.004995385312350816,ok
+writesAfterChurn 0,r3,9.347948000002361,ok
+writesAfterChurn 0,Reactively,0.023098228346463842,ok
+writesAfterChurn 0,s-js,0.045317469984202524,ok
+writesAfterChurn 0,SolidJS,0.05940401543739114,ok
+writesAfterChurn 0,Svelte v5,0.14909816216216618,ok
+writesAfterChurn 0,Vue,0.008674297962648604,ok
+writesAfterChurn 0,x-reactivity,0.18204308780486606,ok
+writesAfterChurn 100,Alien Signals,0.006923068254818606,ok
+writesAfterChurn 100,amadeus-it-group/tansu,0.014656543491303511,ok
+writesAfterChurn 100,Angular Signals,0.02438654060067233,ok
+writesAfterChurn 100,Compostate,1.7924810454543065,ok
+writesAfterChurn 100,MobX,0.033865652901779085,ok
+writesAfterChurn 100,pico-js,0.0077702977824708475,ok
+writesAfterChurn 100,Pota,0.05983895705520937,ok
+writesAfterChurn 100,Preact Signals,0.005524143697891241,ok
+writesAfterChurn 100,r3,,unsupported
+writesAfterChurn 100,Reactively,,unsupported
+writesAfterChurn 100,s-js,0.05313853110773999,ok
+writesAfterChurn 100,SolidJS,0.06829626875000941,ok
+writesAfterChurn 100,Svelte v5,0.1516874189723376,ok
+writesAfterChurn 100,Vue,0.010510006437237285,ok
+writesAfterChurn 100,x-reactivity,0.12660231316729167,ok
+writesAfterChurn 10000,Alien Signals,0.006999464063886677,ok
+writesAfterChurn 10000,amadeus-it-group/tansu,0.014617472091657747,ok
+writesAfterChurn 10000,Angular Signals,0.024246323529412986,ok
+writesAfterChurn 10000,Compostate,294.33699999999953,ok
+writesAfterChurn 10000,MobX,0.0342972954545397,ok
+writesAfterChurn 10000,pico-js,0.007778348207617269,ok
+writesAfterChurn 10000,Pota,0.06231785563380674,ok
+writesAfterChurn 10000,Preact Signals,0.0055048542847024855,ok
+writesAfterChurn 10000,r3,,unsupported
+writesAfterChurn 10000,Reactively,,unsupported
+writesAfterChurn 10000,s-js,0.053726113798006896,ok
+writesAfterChurn 10000,SolidJS,0.06819022770399642,ok
+writesAfterChurn 10000,Svelte v5,0.15118394308944508,ok
+writesAfterChurn 10000,Vue,0.010526180458158644,ok
+writesAfterChurn 10000,x-reactivity,0.12433343446604146,ok
+unobservedComputed 1,Alien Signals,0.09550452396166356,ok
+unobservedComputed 1,amadeus-it-group/tansu,0.1129092818181975,ok
+unobservedComputed 1,Angular Signals,0.21254382962959223,ok
+unobservedComputed 1,Compostate,0.49369120547924294,ok
+unobservedComputed 1,MobX,0.5669903846151451,ok
+unobservedComputed 1,pico-js,0.0651248329979913,ok
+unobservedComputed 1,Pota,0.30784175280900805,ok
+unobservedComputed 1,Preact Signals,0.08623372265624596,ok
+unobservedComputed 1,r3,21.471263666666346,ok
+unobservedComputed 1,Reactively,0.14344491707317236,ok
+unobservedComputed 1,s-js,0.19340508021390546,ok
+unobservedComputed 1,SolidJS,0.31757491743117316,ok
+unobservedComputed 1,Svelte v5,0.4975650303029838,ok
+unobservedComputed 1,Vue,0.12099104672896803,ok
+unobservedComputed 1,x-reactivity,0.6949331896549696,ok
+unobservedComputed 100,Alien Signals,0.005373087630057832,ok
+unobservedComputed 100,amadeus-it-group/tansu,0.001278773680718636,ok
+unobservedComputed 100,Angular Signals,0.002430903700638732,ok
+unobservedComputed 100,Compostate,0.231652257861694,ok
+unobservedComputed 100,MobX,0.005629805145413504,ok
+unobservedComputed 100,pico-js,0.0007032515898387593,ok
+unobservedComputed 100,Pota,0.08579243624161419,ok
+unobservedComputed 100,Preact Signals,0.0009445103313209599,ok
+unobservedComputed 100,r3,0.21527945689652778,ok
+unobservedComputed 100,Reactively,0.003574625055860891,ok
+unobservedComputed 100,s-js,0.05318245677233434,ok
+unobservedComputed 100,SolidJS,0.0878536509900898,ok
+unobservedComputed 100,Svelte v5,0.005007146239554008,ok
+unobservedComputed 100,Vue,0.0012334724867725055,ok
+unobservedComputed 100,x-reactivity,0.15230522619048503,ok
+unobservedComputed 10000,Alien Signals,0.24616353750000144,ok
+unobservedComputed 10000,amadeus-it-group/tansu,0.00025534019240362337,ok
+unobservedComputed 10000,Angular Signals,0.0004925998349087175,ok
+unobservedComputed 10000,Compostate,6.721827428571747,ok
+unobservedComputed 10000,MobX,0.0011395109153204352,ok
+unobservedComputed 10000,pico-js,0.0001403855003716987,ok
+unobservedComputed 10000,Pota,1.7754469999999856,ok
+unobservedComputed 10000,Preact Signals,0.00018872060345400543,ok
+unobservedComputed 10000,r3,0.6615498787880025,ok
+unobservedComputed 10000,Reactively,0.04434118850268255,ok
+unobservedComputed 10000,s-js,1.1462071891891774,ok
+unobservedComputed 10000,SolidJS,1.8808412380950315,ok
+unobservedComputed 10000,Svelte v5,0.001004458207882102,ok
+unobservedComputed 10000,Vue,0.000247029490199275,ok
+unobservedComputed 10000,x-reactivity,3.042854166666075,ok
+reorder 2,Alien Signals,0.07518091449814752,ok
+reorder 2,amadeus-it-group/tansu,0.12329778853046756,ok
+reorder 2,Angular Signals,0.20863264497040948,ok
+reorder 2,Compostate,0.24291563934415625,ok
+reorder 2,MobX,0.37853742372866134,ok
+reorder 2,pico-js,0.07264148763250286,ok
+reorder 2,Pota,0.1705074999999973,ok
+reorder 2,Preact Signals,0.0704774994026304,ok
+reorder 2,r3,11.493097333334541,ok
+reorder 2,Reactively,0.13406457370520472,ok
+reorder 2,s-js,0.09602302631579382,ok
+reorder 2,SolidJS,0.16365294117644869,ok
+reorder 2,Svelte v5,0.34947192631577645,ok
+reorder 2,Vue,0.09596675531915709,ok
+reorder 2,x-reactivity,0.37090810280370473,ok
+reorder 100,Alien Signals,0.030288374352334207,ok
+reorder 100,amadeus-it-group/tansu,0.054962658898302374,ok
+reorder 100,Angular Signals,0.18824854499998764,ok
+reorder 100,Compostate,0.0619103948863333,ok
+reorder 100,MobX,0.07876452522936685,ok
+reorder 100,pico-js,0.024946248051947287,ok
+reorder 100,Pota,0.036664843750005664,ok
+reorder 100,Preact Signals,0.01946214406779558,ok
+reorder 100,r3,0.2868696435643959,ok
+reorder 100,Reactively,0.02817904530744849,ok
+reorder 100,s-js,0.017512386248736057,ok
+reorder 100,SolidJS,0.03584255226480994,ok
+reorder 100,Svelte v5,0.0905357852941319,ok
+reorder 100,Vue,0.026189224169183532,ok
+reorder 100,x-reactivity,0.13901350592885842,ok
+reorder 10000,Alien Signals,0.8614280181817858,ok
+reorder 10000,amadeus-it-group/tansu,1.732131679999875,ok
+reorder 10000,Angular Signals,193.36062500000116,ok
+reorder 10000,Compostate,1.8709821428568656,ok
+reorder 10000,MobX,1.5961753749998024,ok
+reorder 10000,pico-js,0.7746308399999543,ok
+reorder 10000,Pota,0.871449816326536,ok
+reorder 10000,Preact Signals,0.6695587377049139,ok
+reorder 10000,r3,178.48187499999767,ok
+reorder 10000,Reactively,0.6315095573771061,ok
+reorder 10000,s-js,0.5059958888888991,ok
+reorder 10000,SolidJS,0.8946331521738498,ok
+reorder 10000,Svelte v5,28.274959000002127,ok
+reorder 10000,Vue,0.9576822916666666,ok
+reorder 10000,x-reactivity,173.65616700000828,ok
+repeatedBatchWrites 100,Alien Signals,0.015436168655529428,ok
+repeatedBatchWrites 100,amadeus-it-group/tansu,0.059129274782608265,ok
+repeatedBatchWrites 100,Angular Signals,0.028764869701729204,ok
+repeatedBatchWrites 100,Compostate,0.10254033430228024,ok
+repeatedBatchWrites 100,MobX,0.04846730285714979,ok
+repeatedBatchWrites 100,pico-js,0.011982333117443596,ok
+repeatedBatchWrites 100,Pota,0.038236426308542806,ok
+repeatedBatchWrites 100,Preact Signals,0.02059946490566187,ok
+repeatedBatchWrites 100,r3,0.415311793103495,ok
+repeatedBatchWrites 100,Reactively,0.020530085237798153,ok
+repeatedBatchWrites 100,s-js,,unsupported
+repeatedBatchWrites 100,SolidJS,0.04828385714285376,ok
+repeatedBatchWrites 100,Svelte v5,0.08470634606205021,ok
+repeatedBatchWrites 100,Vue,0.16447629310344894,ok
+repeatedBatchWrites 100,x-reactivity,0.04532911686746737,ok
+writesThenRead 100,Alien Signals,0.024405590717299034,ok
+writesThenRead 100,amadeus-it-group/tansu,0.060814114391144446,ok
+writesThenRead 100,Angular Signals,0.08442321958456282,ok
+writesThenRead 100,Compostate,0.44083287912084473,ok
+writesThenRead 100,MobX,0.11887483720930722,ok
+writesThenRead 100,pico-js,0.019511663400979533,ok
+writesThenRead 100,Pota,0.21048360666667576,ok
+writesThenRead 100,Preact Signals,0.018432089977221552,ok
+writesThenRead 100,r3,36.926542000001064,ok
+writesThenRead 100,Reactively,0.08647593582888821,ok
+writesThenRead 100,s-js,0.16148886206896162,ok
+writesThenRead 100,SolidJS,0.23568499999998796,ok
+writesThenRead 100,Svelte v5,0.5820747301588112,ok
+writesThenRead 100,Vue,0.03673747468354445,ok
+writesThenRead 100,x-reactivity,0.7840932203388686,ok
+repeatedBatchWrites 10000,Alien Signals,0.30685273282442516,ok
+repeatedBatchWrites 10000,amadeus-it-group/tansu,0.5091590365854045,ok
+repeatedBatchWrites 10000,Angular Signals,0.307751540740773,ok
+repeatedBatchWrites 10000,Compostate,1.0636732631575891,ok
+repeatedBatchWrites 10000,MobX,0.3403078703704523,ok
+repeatedBatchWrites 10000,pico-js,0.16313190127388874,ok
+repeatedBatchWrites 10000,Pota,0.29507838983051243,ok
+repeatedBatchWrites 10000,Preact Signals,0.15535830514706023,ok
+repeatedBatchWrites 10000,r3,0.22289886979168236,ok
+repeatedBatchWrites 10000,Reactively,0.20609678645829868,ok
+repeatedBatchWrites 10000,s-js,,unsupported
+repeatedBatchWrites 10000,SolidJS,0.4704215647058685,ok
+repeatedBatchWrites 10000,Svelte v5,0.7672276296295792,ok
+repeatedBatchWrites 10000,Vue,1.7484673913043125,ok
+repeatedBatchWrites 10000,x-reactivity,0.43644637234033423,ok
+writesThenRead 10000,Alien Signals,0.34524883177569604,ok
+writesThenRead 10000,amadeus-it-group/tansu,0.5089583373493557,ok
+writesThenRead 10000,Angular Signals,0.8427749999999651,ok
+writesThenRead 10000,Compostate,4.5170540999999504,ok
+writesThenRead 10000,MobX,1.313764343749881,ok
+writesThenRead 10000,pico-js,0.14741783802817504,ok
+writesThenRead 10000,Pota,2.3102129444442756,ok
+writesThenRead 10000,Preact Signals,0.19318272477064113,ok
+writesThenRead 10000,r3,562.7419170000067,ok
+writesThenRead 10000,Reactively,0.9379759333332509,ok
+writesThenRead 10000,s-js,1.794773521739167,ok
+writesThenRead 10000,SolidJS,2.4421054117646075,ok
+writesThenRead 10000,Svelte v5,5.8521845714286815,ok
+writesThenRead 10000,Vue,0.38615952380953655,ok
+writesThenRead 10000,x-reactivity,7.723124999999917,ok
+projectedField rare 1,Alien Signals,0.014096680779943083,ok
+projectedField rare 1,amadeus-it-group/tansu,0.016643306010928675,ok
+projectedField rare 1,Angular Signals,0.019465851272014837,ok
+projectedField rare 1,Compostate,0.018122325675672932,ok
+projectedField rare 1,MobX,0.026436532627858784,ok
+projectedField rare 1,pico-js,0.013460376381215302,ok
+projectedField rare 1,Pota,0.01893570877659808,ok
+projectedField rare 1,Preact Signals,0.014080297594503547,ok
+projectedField rare 1,r3,0.6965416842105793,ok
+projectedField rare 1,Reactively,0.016472788179147244,ok
+projectedField rare 1,s-js,0.01758021675900296,ok
+projectedField rare 1,SolidJS,0.018571161417318984,ok
+projectedField rare 1,Svelte v5,0.03486998339264519,ok
+projectedField rare 1,Vue,0.01644436393323656,ok
+projectedField rare 1,x-reactivity,0.026879934097421506,ok
+projectedField rare 10,Alien Signals,0.020538715962441206,ok
+projectedField rare 10,amadeus-it-group/tansu,0.027640987025024193,ok
+projectedField rare 10,Angular Signals,0.039656773405696906,ok
+projectedField rare 10,Compostate,0.020750230982570436,ok
+projectedField rare 10,MobX,0.06876559393938143,ok
+projectedField rare 10,pico-js,0.013989824228791779,ok
+projectedField rare 10,Pota,0.025684796600565794,ok
+projectedField rare 10,Preact Signals,0.018413281789639305,ok
+projectedField rare 10,r3,0.7795761718750782,ok
+projectedField rare 10,Reactively,0.024650445145634522,ok
+projectedField rare 10,s-js,0.03885111988304408,ok
+projectedField rare 10,SolidJS,0.027442222564102104,ok
+projectedField rare 10,Svelte v5,0.04570772946859629,ok
+projectedField rare 10,Vue,0.0349248328000016,ok
+projectedField rare 10,x-reactivity,0.031925426774492685,ok
+projectedField rare 100,Alien Signals,0.08805500233644703,ok
+projectedField rare 100,amadeus-it-group/tansu,0.17209454945055608,ok
+projectedField rare 100,Angular Signals,0.21979594230768457,ok
+projectedField rare 100,Compostate,0.04613553213368385,ok
+projectedField rare 100,MobX,0.4745308219176902,ok
+projectedField rare 100,pico-js,0.015552877260982312,ok
+projectedField rare 100,Pota,0.09741045686274519,ok
+projectedField rare 100,Preact Signals,0.07612541269841203,ok
+projectedField rare 100,r3,1.2156535714282655,ok
+projectedField rare 100,Reactively,0.11174242424242424,ok
+projectedField rare 100,s-js,0.24736953125000127,ok
+projectedField rare 100,SolidJS,0.11560533663366784,ok
+projectedField rare 100,Svelte v5,0.1443926348547846,ok
+projectedField rare 100,Vue,0.2399675570469488,ok
+projectedField rare 100,x-reactivity,0.06735237695312435,ok
+projectedField rare 1000,Alien Signals,0.8343399999999384,ok
+projectedField rare 1000,amadeus-it-group/tansu,2.6182111333332916,ok
+projectedField rare 1000,Angular Signals,2.204758928571079,ok
+projectedField rare 1000,Compostate,0.31077043269229204,ok
+projectedField rare 1000,MobX,4.746708333332208,ok
+projectedField rare 1000,pico-js,0.03114925831702594,ok
+projectedField rare 1000,Pota,0.9471975999998644,ok
+projectedField rare 1000,Preact Signals,0.8462023877550471,ok
+projectedField rare 1000,r3,1.1950955882352634,ok
+projectedField rare 1000,Reactively,1.0899087837838246,ok
+projectedField rare 1000,s-js,2.568820312499838,ok
+projectedField rare 1000,SolidJS,1.1820467272727084,ok
+projectedField rare 1000,Svelte v5,1.3425712258066331,ok
+projectedField rare 1000,Vue,2.7425333333337525,ok
+projectedField rare 1000,x-reactivity,0.45897110666672236,ok
+projectedField always 1,Alien Signals,0.01004119797525316,ok
+projectedField always 1,amadeus-it-group/tansu,0.011090715354328309,ok
+projectedField always 1,Angular Signals,0.016486013965086636,ok
+projectedField always 1,Compostate,0.01914382365145054,ok
+projectedField always 1,MobX,0.029439124164812515,ok
+projectedField always 1,pico-js,0.008674788030759011,ok
+projectedField always 1,Pota,0.016343087992377155,ok
+projectedField always 1,Preact Signals,0.009543228958915281,ok
+projectedField always 1,r3,0.8891851944443059,ok
+projectedField always 1,Reactively,0.012089470372462595,ok
+projectedField always 1,s-js,0.011877582566585724,ok
+projectedField always 1,SolidJS,0.016098511373976294,ok
+projectedField always 1,Svelte v5,0.03077157308009813,ok
+projectedField always 1,Vue,0.011387211009174274,ok
+projectedField always 1,x-reactivity,0.030497618061307585,ok
+projectedField always 10,Alien Signals,0.024168121009650365,ok
+projectedField always 10,amadeus-it-group/tansu,0.025095849301397175,ok
+projectedField always 10,Angular Signals,0.05526983864542871,ok
+projectedField always 10,Compostate,0.06320341338582729,ok
+projectedField always 10,MobX,0.12560664583335374,ok
+projectedField always 10,pico-js,0.011568715646258563,ok
+projectedField always 10,Pota,0.04628973119468887,ok
+projectedField always 10,Preact Signals,0.02454891148577415,ok
+projectedField always 10,r3,0.8846402999998342,ok
+projectedField always 10,Reactively,0.02931129499675559,ok
+projectedField always 10,s-js,0.03084324393203751,ok
+projectedField always 10,SolidJS,0.048949867197876945,ok
+projectedField always 10,Svelte v5,0.06085445383104037,ok
+projectedField always 10,Vue,0.029670535007610337,ok
+projectedField always 10,x-reactivity,0.10039104729725837,ok
+projectedField always 100,Alien Signals,0.1807926164383638,ok
+projectedField always 100,amadeus-it-group/tansu,0.19909394904461342,ok
+projectedField always 100,Angular Signals,0.43419491954025047,ok
+projectedField always 100,Compostate,0.559143027026801,ok
+projectedField always 100,MobX,1.063508083333646,ok
+projectedField always 100,pico-js,0.0393792009602185,ok
+projectedField always 100,Pota,0.3630245999999932,ok
+projectedField always 100,Preact Signals,0.20004852840909074,ok
+projectedField always 100,r3,0.9896408275862683,ok
+projectedField always 100,Reactively,0.20697513440855772,ok
+projectedField always 100,s-js,0.23890920231215362,ok
+projectedField always 100,SolidJS,0.39924078947369707,ok
+projectedField always 100,Svelte v5,0.34266319444442933,ok
+projectedField always 100,Vue,0.2372796874999949,ok
+projectedField always 100,x-reactivity,0.8045713269230663,ok
+projectedField always 1000,Alien Signals,2.092839599999934,ok
+projectedField always 1000,amadeus-it-group/tansu,3.0316410000002807,ok
+projectedField always 1000,Angular Signals,4.296921874999498,ok
+projectedField always 1000,Compostate,5.90214285714319,ok
+projectedField always 1000,MobX,11.59055200000148,ok
+projectedField always 1000,pico-js,0.3470932203389705,ok
+projectedField always 1000,Pota,3.5494621818182748,ok
+projectedField always 1000,Preact Signals,2.1810570000000697,ok
+projectedField always 1000,r3,2.4968611333334896,ok
+projectedField always 1000,Reactively,2.165986111111124,ok
+projectedField always 1000,s-js,2.5410573125000155,ok
+projectedField always 1000,SolidJS,4.16319169999988,ok
+projectedField always 1000,Svelte v5,3.2673680833334706,ok
+projectedField always 1000,Vue,2.7834889333336226,ok
+projectedField always 1000,x-reactivity,8.373216800001682,ok
+projectedField rare + local 1,Alien Signals,0.00876048644843386,ok
+projectedField rare + local 1,amadeus-it-group/tansu,0.012783695862437319,ok
+projectedField rare + local 1,Angular Signals,0.013928665649789002,ok
+projectedField rare + local 1,Compostate,0.013875903575614959,ok
+projectedField rare + local 1,MobX,0.02298878952380619,ok
+projectedField rare + local 1,pico-js,0.00921110644197968,ok
+projectedField rare + local 1,Pota,0.013786046009391243,ok
+projectedField rare + local 1,Preact Signals,0.008696071305099095,ok
+projectedField rare + local 1,r3,1.1590392058826504,ok
+projectedField rare + local 1,Reactively,0.01125770793498955,ok
+projectedField rare + local 1,s-js,0.01149870570264445,ok
+projectedField rare + local 1,SolidJS,0.01316507768361656,ok
+projectedField rare + local 1,Svelte v5,0.027421115440118736,ok
+projectedField rare + local 1,Vue,0.01163050091503191,ok
+projectedField rare + local 1,x-reactivity,0.024418702141901616,ok
+projectedField rare + local 10,Alien Signals,0.013048597022588159,ok
+projectedField rare + local 10,amadeus-it-group/tansu,0.024375024866783505,ok
+projectedField rare + local 10,Angular Signals,0.029090188652480718,ok
+projectedField rare + local 10,Compostate,0.01861607776988256,ok
+projectedField rare + local 10,MobX,0.04601711918604811,ok
+projectedField rare + local 10,pico-js,0.009972847847848198,ok
+projectedField rare + local 10,Pota,0.01838389699381336,ok
+projectedField rare + local 10,Preact Signals,0.011814609775857876,ok
+projectedField rare + local 10,r3,1.182661290322299,ok
+projectedField rare + local 10,Reactively,0.016765927855710846,ok
+projectedField rare + local 10,s-js,0.027069047619047444,ok
+projectedField rare + local 10,SolidJS,0.019021417802724056,ok
+projectedField rare + local 10,Svelte v5,0.03722013943028876,ok
+projectedField rare + local 10,Vue,0.025704271708681486,ok
+projectedField rare + local 10,x-reactivity,0.026527928626840797,ok
+projectedField rare + local 100,Alien Signals,0.052593812121212426,ok
+projectedField rare + local 100,amadeus-it-group/tansu,0.15877967317075406,ok
+projectedField rare + local 100,Angular Signals,0.16738155837563606,ok
+projectedField rare + local 100,Compostate,0.04784361814350854,ok
+projectedField rare + local 100,MobX,0.2778640737704366,ok
+projectedField rare + local 100,pico-js,0.014087226918798618,ok
+projectedField rare + local 100,Pota,0.06170767195767896,ok
+projectedField rare + local 100,Preact Signals,0.039147825688074685,ok
+projectedField rare + local 100,r3,1.1908645833330713,ok
+projectedField rare + local 100,Reactively,0.07279704112149384,ok
+projectedField rare + local 100,s-js,0.17934740259740714,ok
+projectedField rare + local 100,SolidJS,0.07158920976492154,ok
+projectedField rare + local 100,Svelte v5,0.1197972388534972,ok
+projectedField rare + local 100,Vue,0.17864192968750103,ok
+projectedField rare + local 100,x-reactivity,0.04968953125000553,ok
+projectedField rare + local 1000,Alien Signals,0.49881438961037694,ok
+projectedField rare + local 1000,amadeus-it-group/tansu,2.1432671764705447,ok
+projectedField rare + local 1000,Angular Signals,1.6439166666667526,ok
+projectedField rare + local 1000,Compostate,0.35753865979405447,ok
+projectedField rare + local 1000,MobX,2.618000000000133,ok
+projectedField rare + local 1000,pico-js,0.07109668284789211,ok
+projectedField rare + local 1000,Pota,0.5674274629628699,ok
+projectedField rare + local 1000,Preact Signals,0.46962246969699417,ok
+projectedField rare + local 1000,r3,1.2698965517243026,ok
+projectedField rare + local 1000,Reactively,0.7233333396228395,ok
+projectedField rare + local 1000,s-js,1.798623217391255,ok
+projectedField rare + local 1000,SolidJS,0.7008883399999468,ok
+projectedField rare + local 1000,Svelte v5,1.0950968648648012,ok
+projectedField rare + local 1000,Vue,2.1329254736843533,ok
+projectedField rare + local 1000,x-reactivity,0.28601834862378167,ok
+projectedField stable + local 1,Alien Signals,0.009518407130729696,ok
+projectedField stable + local 1,amadeus-it-group/tansu,0.012777576967194854,ok
+projectedField stable + local 1,Angular Signals,0.01422890670170968,ok
+projectedField stable + local 1,Compostate,0.014001049097774252,ok
+projectedField stable + local 1,MobX,0.021858838568935775,ok
+projectedField stable + local 1,pico-js,0.009178658737151414,ok
+projectedField stable + local 1,Pota,0.014110497578694248,ok
+projectedField stable + local 1,Preact Signals,0.008916161397057884,ok
+projectedField stable + local 1,r3,1.2899935000000369,ok
+projectedField stable + local 1,Reactively,0.011564595124071637,ok
+projectedField stable + local 1,s-js,0.012757339955849916,ok
+projectedField stable + local 1,SolidJS,0.013577752013565002,ok
+projectedField stable + local 1,Svelte v5,0.02750870520231345,ok
+projectedField stable + local 1,Vue,0.011451524390243871,ok
+projectedField stable + local 1,x-reactivity,0.024236519083967425,ok
+projectedField stable + local 10,Alien Signals,0.012681518816066417,ok
+projectedField stable + local 10,amadeus-it-group/tansu,0.023512639688251555,ok
+projectedField stable + local 10,Angular Signals,0.028098589743589027,ok
+projectedField stable + local 10,Compostate,0.015713746376825145,ok
+projectedField stable + local 10,MobX,0.04396233399999619,ok
+projectedField stable + local 10,pico-js,0.009251983554530397,ok
+projectedField stable + local 10,Pota,0.017268814739414454,ok
+projectedField stable + local 10,Preact Signals,0.011358262567324277,ok
+projectedField stable + local 10,r3,1.2860708333333606,ok
+projectedField stable + local 10,Reactively,0.01666374561869672,ok
+projectedField stable + local 10,s-js,0.027923972860127173,ok
+projectedField stable + local 10,SolidJS,0.018258895648965726,ok
+projectedField stable + local 10,Svelte v5,0.03621875000000266,ok
+projectedField stable + local 10,Vue,0.025333006372549042,ok
+projectedField stable + local 10,x-reactivity,0.024614868345329114,ok
+projectedField stable + local 100,Alien Signals,0.04841661519302436,ok
+projectedField stable + local 100,amadeus-it-group/tansu,0.15394464285716475,ok
+projectedField stable + local 100,Angular Signals,0.16000877511960512,ok
+projectedField stable + local 100,Compostate,0.01661232992787868,ok
+projectedField stable + local 100,MobX,0.2580076808510109,ok
+projectedField stable + local 100,pico-js,0.009672461238799843,ok
+projectedField stable + local 100,Pota,0.04838607682926877,ok
+projectedField stable + local 100,Preact Signals,0.04862435677530322,ok
+projectedField stable + local 100,r3,1.285090266666278,ok
+projectedField stable + local 100,Reactively,0.06950227790431264,ok
+projectedField stable + local 100,s-js,0.18135437878788593,ok
+projectedField stable + local 100,SolidJS,0.06148635294117743,ok
+projectedField stable + local 100,Svelte v5,0.11550835802470963,ok
+projectedField stable + local 100,Vue,0.18052765486724068,ok
+projectedField stable + local 100,x-reactivity,0.025023585613751443,ok
+projectedField stable + local 1000,Alien Signals,0.44866218279569314,ok
+projectedField stable + local 1000,amadeus-it-group/tansu,2.026299058823497,ok
+projectedField stable + local 1000,Angular Signals,1.556826086956552,ok
+projectedField stable + local 1000,Compostate,0.018009408410137772,ok
+projectedField stable + local 1000,MobX,2.4392864375004137,ok
+projectedField stable + local 1000,pico-js,0.009778937823834306,ok
+projectedField stable + local 1000,Pota,0.42522721333332203,ok
+projectedField stable + local 1000,Preact Signals,0.5188322962963013,ok
+projectedField stable + local 1000,r3,1.3019959677420105,ok
+projectedField stable + local 1000,Reactively,0.6816280181818662,ok
+projectedField stable + local 1000,s-js,1.8369873043478078,ok
+projectedField stable + local 1000,SolidJS,0.598385593220266,ok
+projectedField stable + local 1000,Svelte v5,1.0176036410257205,ok
+projectedField stable + local 1000,Vue,2.0788979500001004,ok
+projectedField stable + local 1000,x-reactivity,0.025808226244352833,ok

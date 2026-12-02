@@ -10,8 +10,7 @@ import type {
   SourceNode,
 } from '../graph/nodes';
 import { disposeMarkedUnneededNodes } from '../disposal/cleanup';
-import { refreshQueuedNodesAndNotifyCallbacks } from './flush';
-import { flushState } from './flush-state';
+import { refreshQueuedNodesAndNotifyCallbacks, flushState } from './flush';
 import { scheduleCleanupIfRequested } from '../disposal/schedule';
 import { incrementUpdateCount } from '../disposal/update-counter';
 
@@ -24,7 +23,9 @@ export function writeSource<TValue>(
     // Each entry keeps the value paired with its source at this call. The
     // batch erases the value type because different sources can share a batch.
     const pending = source as MutableSourceNode<unknown>;
-    if (firstPendingSource === undefined || firstPendingSource === pending) {
+    if (firstPendingSource === pending) {
+      firstPendingValue = value;
+    } else if (firstPendingSource === undefined) {
       firstPendingSource = pending;
       firstPendingValue = value;
     } else {
@@ -66,7 +67,7 @@ export function flushQueuedNodesOrDisposeMarkedNodes(
 }
 
 function countUpdateAndScheduleCleanupIfIdle(): void {
-  if (flushState.phase === FLUSH_IDLE) {
+  if (flushState === FLUSH_IDLE) {
     incrementUpdateCount();
     scheduleCleanupIfRequested();
   }
@@ -116,7 +117,7 @@ export function endWriteBatch(): void {
  * only nesting of operations outside a batch, and the flush state covers it.
  */
 export function scheduleCleanupIfOutsideBatchAndFlush(): void {
-  if (firstPendingSource === CLOSED_BATCH && flushState.phase === FLUSH_IDLE) {
+  if (firstPendingSource === CLOSED_BATCH && flushState === FLUSH_IDLE) {
     scheduleCleanupIfRequested();
   }
 }
@@ -126,7 +127,7 @@ export function scheduleCleanupIfOutsideBatchAndFlush(): void {
  * still read during a flush.
  */
 export function scheduleCleanupIfNotFlushing(): void {
-  if (flushState.phase === FLUSH_IDLE) {
+  if (flushState === FLUSH_IDLE) {
     scheduleCleanupIfRequested();
   }
 }
