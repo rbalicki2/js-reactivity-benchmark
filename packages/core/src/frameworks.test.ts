@@ -24,7 +24,7 @@ function frameworkTests({ framework, testPullCounts }: FrameworkInfo) {
   const name = framework.name;
   test(`${name} | simple dependency executes`, () => {
     const s = framework.signal(2);
-    const c = framework.computed(() => s.read() * 2);
+    const c = framework.computed((ctx) => s.read(ctx) * 2);
 
     expect(c.read()).toEqual(4);
   });

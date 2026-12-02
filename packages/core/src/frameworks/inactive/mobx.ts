@@ -18,6 +18,7 @@ export const mobxFramework: ReactiveFramework = {
     };
   },
   effect: (fn) => toCleanup.push(autorun(fn)),
+  effectWithDispose: autorun,
   withBatch: (fn) => runInAction(fn),
   withBuild: (fn) => fn(),
   cleanup: () => {

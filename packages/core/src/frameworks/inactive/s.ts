@@ -3,6 +3,7 @@ import S from "s-js";
 
 export const sFramework: ReactiveFramework = {
   name: "s-js",
+  synchronousValueSubscriptions: true,
   signal: (initial) => {
     const data = S.value(initial);
     return {
@@ -17,6 +18,12 @@ export const sFramework: ReactiveFramework = {
     };
   },
   effect: (fn) => S(fn),
+  effectWithDispose: (fn) =>
+    S.root((dispose) => {
+      S(fn);
+      return dispose;
+    }),
+  singleWritePerBatch: true,
   withBatch: (fn) => S.freeze(fn),
   withBuild: (fn) =>
     S.root((dispose) => {

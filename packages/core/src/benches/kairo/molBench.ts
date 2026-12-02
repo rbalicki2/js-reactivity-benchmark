@@ -15,23 +15,23 @@ export function mol(framework: ReactiveFramework) {
   let res = [];
   const A = framework.signal(0);
   const B = framework.signal(0);
-  const C = framework.computed(() => (A.read() % 2) + (B.read() % 2));
-  const D = framework.computed(() =>
-    numbers.map((i) => ({ x: i + (A.read() % 2) - (B.read() % 2) })),
+  const C = framework.computed((ctx) => (A.read(ctx) % 2) + (B.read(ctx) % 2));
+  const D = framework.computed((ctx) =>
+    numbers.map((i) => ({ x: i + (A.read(ctx) % 2) - (B.read(ctx) % 2) })),
   );
-  const E = framework.computed(() =>
-    hard(C.read() + A.read() + D.read()[0].x, "E"),
+  const E = framework.computed((ctx) =>
+    hard(C.read(ctx) + A.read(ctx) + D.read(ctx)[0].x, "E"),
   );
-  const F = framework.computed(() => hard(D.read()[2].x || B.read(), "F"));
+  const F = framework.computed((ctx) => hard(D.read(ctx)[2].x || B.read(ctx), "F"));
   const G = framework.computed(
-    () => C.read() + (C.read() || E.read() % 2) + D.read()[4].x + F.read(),
+    (ctx) => C.read(ctx) + (C.read(ctx) || E.read(ctx) % 2) + D.read(ctx)[4].x + F.read(ctx),
   );
   // H:
-  framework.effect(() => res.push(hard(G.read(), "H")));
+  framework.effect((ctx) => res.push(hard(G.read(ctx), "H")));
   // I:
-  framework.effect(() => res.push(G.read()));
+  framework.effect((ctx) => res.push(G.read(ctx)));
   // J:
-  framework.effect(() => res.push(hard(F.read(), "J")));
+  framework.effect((ctx) => res.push(hard(F.read(ctx), "J")));
 
   let i = 0;
   return () => {

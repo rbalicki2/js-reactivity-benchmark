@@ -1,5 +1,5 @@
 import { ReactiveFramework } from "../../util/reactiveFramework";
-import { batch, computed, effect, signal } from "usignal";
+import { batch, computed, effect, signal } from "usignal/sync";
 
 let toCleanup: (() => void)[] = [];
 export const usignalFramework: ReactiveFramework = {
@@ -12,12 +12,13 @@ export const usignalFramework: ReactiveFramework = {
     };
   },
   computed: (fn) => {
-    const c = computed(fn);
+    const c = computed(() => fn());
     return {
       read: () => c.value,
     };
   },
   effect: (fn) => toCleanup.push(effect(fn)),
+  effectWithDispose: effect,
   withBatch: (fn) => batch(fn),
   withBuild: (fn) => fn(),
   cleanup: () => {

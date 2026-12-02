@@ -1,4 +1,6 @@
 import type { FrameworkInfo } from "./util/frameworkTypes";
+import { r3Framework } from "./frameworks/r3";
+import { picoJsFramework } from "./frameworks/picoJs";
 import { alienFramework } from "./frameworks/alienSignals";
 import { angularFramework as angularFramework2 } from "./frameworks/angularSignals2";
 import { compostateFramework } from "./frameworks/inactive/compostate";
@@ -28,6 +30,8 @@ export const frameworkInfo: FrameworkInfo[] = [
   { framework: angularFramework2, testPullCounts: true },
   { framework: compostateFramework, testPullCounts: true },
   { framework: mobxFramework, testPullCounts: true },
+  { framework: r3Framework },
+  { framework: picoJsFramework, testPullCounts: true },
   { framework: preactSignalFramework, testPullCounts: true },
   { framework: reactivelyFramework, testPullCounts: true },
   { framework: sFramework },
@@ -36,7 +40,7 @@ export const frameworkInfo: FrameworkInfo[] = [
   { framework: svelteFramework, testPullCounts: true },
   { framework: tansuFramework, testPullCounts: true },
   { framework: vueReactivityFramework, testPullCounts: true },
-  { framework: xReactivityFramework, testPullCounts: true },
+  { framework: xReactivityFramework },
 ];
 
 export const allFrameworks: FrameworkInfo[] = [
@@ -46,6 +50,8 @@ export const allFrameworks: FrameworkInfo[] = [
   { framework: mobxFramework, testPullCounts: true },
   // { framework: molWireFramework, testPullCounts: true },
   // { framework: obyFramework, testPullCounts: true },
+  { framework: r3Framework },
+  { framework: picoJsFramework, testPullCounts: true },
   { framework: preactSignalFramework, testPullCounts: true },
   { framework: reactivelyFramework, testPullCounts: true },
   { framework: sFramework },
@@ -56,5 +62,5 @@ export const allFrameworks: FrameworkInfo[] = [
   // { framework: tc39SignalsFramework, testPullCounts: true },
   { framework: usignalFramework, testPullCounts: true },
   { framework: vueReactivityFramework, testPullCounts: true },
-  { framework: xReactivityFramework, testPullCounts: true },
+  { framework: xReactivityFramework },
 ];

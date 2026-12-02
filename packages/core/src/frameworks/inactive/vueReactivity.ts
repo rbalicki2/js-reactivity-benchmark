@@ -25,12 +25,14 @@ export const vueReactivityFramework: ReactiveFramework = {
       read: () => c.value,
     };
   },
-  effect: (fn) => {
-    let t = effect(fn, {
-      scheduler: () => {
-        scheduled.push(t.effect);
-      },
-    });
+  effect: scheduleEffect,
+  effectWithDispose: (fn) => {
+    const runner = scheduleEffect(fn);
+    return () => {
+      runner.effect.stop();
+      if (scheduled.length)
+        scheduled = scheduled.filter((job) => job !== runner.effect);
+    };
   },
   withBatch: (fn) => {
     fn();
@@ -50,4 +52,11 @@ function flushEffects() {
   while (scheduled.length) {
     scheduled.pop()!.run();
   }
+}
+
+function scheduleEffect(fn: () => void) {
+  const runner = effect(fn, {
+    scheduler: () => scheduled.push(runner.effect),
+  });
+  return runner;
 }

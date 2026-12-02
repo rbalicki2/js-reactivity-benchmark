@@ -1,0 +1,163 @@
+import { flushState } from '../batch/flush-state';
+import { UNCOMPUTED, DIRTY, MAYBE_DIRTY, CLEAN, HAS_CALLBACK } from '../state';
+import { type Edge, moveEdgeBeforeKnownMarkedDependents } from './edges';
+import type { MutableDerivedNode } from './nodes';
+import {
+  computeInitialDerivedValue,
+  recomputeCallbackNodeDuringFlush,
+  recomputeValueAndMarkDependents,
+} from './recompute';
+
+/**
+ * Returns the current value of a derived node. During a flush, reading a node
+ * with a callback can refresh it ahead of its turn in the queue. The flush
+ * records any change so it can notify the callback after all refreshes finish.
+ */
+export function getCurrentDerivedValue<TValue>(
+  node: MutableDerivedNode<TValue>,
+): TValue {
+  switch (node.status) {
+    case CLEAN:
+      return node.value;
+    case DIRTY:
+      return recomputeDirtyNodeForRead(node);
+    case MAYBE_DIRTY:
+      return verifyDerivedDependencies(node) === CLEAN
+        ? node.value
+        : recomputeDirtyNodeForRead(node);
+    case UNCOMPUTED:
+      return computeInitialDerivedValue(node);
+  }
+}
+
+function recomputeDirtyNodeForRead<TValue>(
+  node: MutableDerivedNode<TValue>,
+): TValue {
+  return node.callbackState === HAS_CALLBACK
+    ? recomputeDirtyCallbackNodeForRead(node)
+    : recomputeValueAndMarkDependents(node);
+}
+
+function recomputeDirtyCallbackNodeForRead<TValue>(
+  node: MutableDerivedNode<TValue>,
+): TValue {
+  const queue = flushState.refreshQueue;
+  return queue === undefined
+    ? recomputeValueAndMarkDependents(node)
+    : recomputeCallbackNodeDuringFlush(queue, node);
+}
+
+/**
+ * Can requestedNode reuse its cached value? A write to a direct source
+ * already marks its reader DIRTY. Here the reader is MAYBE_DIRTY, so only
+ * its derived inputs need checking.
+ *
+ * Suppose A read B1, then B2. The outer loop checks A → B1 first. If B1
+ * is lazy and MAYBE_DIRTY, the loop starts checking B1's inputs. Once B1
+ * is up to date, the inner loop recovers A → B1 to get back to A.
+ * A must rerun if either B1 or B2 changed. If A is still MAYBE_DIRTY
+ * after checking B1, check B2. If either input marks A DIRTY, stop
+ * checking. A's rerun will read the inputs it needs. If both inputs kept
+ * their values, A becomes CLEAN and keeps its cached value.
+ */
+export function verifyDerivedDependencies(
+  requestedNode: MutableDerivedNode<unknown>,
+): typeof DIRTY | typeof CLEAN {
+  let savedReaderEdges: Array<Edge<MutableDerivedNode<unknown>>> | undefined;
+  let nodeBeingVerified = requestedNode;
+  let nextInputEdge = requestedNode.firstDerivedDependency;
+  while (true) {
+    if (nextInputEdge !== undefined) {
+      const derivedInput = nextInputEdge.dependency;
+      // This reader may become CLEAN. Keep its edge out of the part of
+      // the input's reader list that future writes can skip.
+      if (derivedInput.firstKnownMarkedDependentEdge !== undefined) {
+        moveEdgeBeforeKnownMarkedDependents(nextInputEdge);
+      }
+      const inputStatus = derivedInput.status;
+      if (inputStatus === CLEAN) {
+        nextInputEdge = nextInputEdge.nextDependencyEdge;
+        continue;
+      }
+      if (inputStatus === DIRTY) {
+        // Refresh B1 for its effect on A's status. A needs to rerun only
+        // if B1 or another direct input changed during that refresh.
+        recomputeDirtyNodeForRead(derivedInput);
+      } else if (derivedInput.callbackState === HAS_CALLBACK) {
+        // A linked input has already been computed and cannot be disposed
+        // while this edge exists. The remaining status is MAYBE_DIRTY.
+        if (verifyDerivedDependencies(derivedInput) === DIRTY) {
+          recomputeDirtyCallbackNodeForRead(derivedInput);
+        }
+      } else {
+        // To get back to A, we need this exact edge and its nextDependencyEdge.
+        // Both links below belong to B1's list of reader edges. If both are
+        // undefined, A → B1 is the only edge and B1.firstDependent gives it
+        // back. If either exists, save A → B1 before descending. This lets
+        // a single-reader chain skip every push and pop.
+        if (
+          nextInputEdge.previousDependentEdge !== undefined ||
+          nextInputEdge.nextDependentEdge !== undefined
+        ) {
+          (savedReaderEdges ??= []).push(nextInputEdge);
+        }
+        nodeBeingVerified = derivedInput;
+        nextInputEdge = derivedInput.firstDerivedDependency;
+        continue; // Check B1's own inputs before deciding whether A must run.
+      }
+      if (nodeBeingVerified.status !== DIRTY) {
+        // No input marked A dirty during the refresh. Check B2.
+        nextInputEdge = nextInputEdge.nextDependencyEdge;
+        continue;
+      }
+      if (nodeBeingVerified === requestedNode) {
+        // An input changed. The caller recomputes requestedNode and marks
+        // its readers DIRTY only if requestedNode's own value changes.
+        return DIRTY;
+      }
+      // Rerun an intermediate reader here so its own readers see any change.
+      recomputeValueAndMarkDependents(nodeBeingVerified);
+    } else {
+      // Every input kept its value, so this node can reuse its cached result.
+      nodeBeingVerified.status = CLEAN;
+    }
+
+    while (true) {
+      if (nodeBeingVerified === requestedNode) {
+        return CLEAN;
+      }
+      // We're at B1. Did the descent from A push A → B1? Any edges saved
+      // deeper in the traversal have already been popped, so if we pushed
+      // this edge it must be on top, with B1 as its dependency.
+      let edgeBackToReader: Edge<MutableDerivedNode<unknown>>;
+      if (
+        savedReaderEdges !== undefined &&
+        savedReaderEdges.length > 0 &&
+        savedReaderEdges[savedReaderEdges.length - 1]!.dependency ===
+          nodeBeingVerified
+      ) {
+        // We pushed A → B1 because B1 had multiple reader edges.
+        edgeBackToReader = savedReaderEdges.pop()!;
+      } else {
+        // B1 had one reader edge, so B1.firstDependent gives us A → B1.
+        // If the stack has a top entry, it belongs to a reader farther up
+        // the chain. Popping it here would skip A.
+        edgeBackToReader = nodeBeingVerified.firstDependent!;
+      }
+      nodeBeingVerified = edgeBackToReader.dependent;
+      if (nodeBeingVerified.status !== DIRTY) {
+        // A is still MAYBE_DIRTY. Step from A → B1 to A → B2 in A's inputs.
+        // After the last input, the outer loop sees undefined and marks A CLEAN.
+        nextInputEdge = edgeBackToReader.nextDependencyEdge;
+        break;
+      }
+      if (nodeBeingVerified === requestedNode) {
+        // A direct input changed. The caller will rerun A and read its inputs.
+        return DIRTY;
+      }
+      // For an intermediate reader, rerun it here. Its value determines
+      // whether the next reader up also needs to run.
+      recomputeValueAndMarkDependents(nodeBeingVerified);
+    }
+  }
+}

@@ -8,14 +8,14 @@ export function deepPropagation(bridge: ReactiveFramework) {
   let current = head as Computed<number>;
   for (let i = 0; i < len; i++) {
     let c = current;
-    current = bridge.computed(() => {
-      return c.read() + 1;
+    current = bridge.computed((ctx) => {
+      return c.read(ctx) + 1;
     });
   }
   let callCounter = new Counter();
 
-  bridge.effect(() => {
-    current.read();
+  bridge.effect((ctx) => {
+    current.read(ctx);
     callCounter.count++;
   });
 

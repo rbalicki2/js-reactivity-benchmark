@@ -1,0 +1,1 @@
+This directory contains the unmodified TypeScript source from [milomg/r3 at 451bd307](https://github.com/milomg/r3/blob/451bd307d851e500d52ebb31bbd8b2216ef534c4/src/index.ts). The upstream package declares an ISC license.

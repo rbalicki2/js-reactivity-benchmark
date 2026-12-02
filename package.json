@@ -2,6 +2,10 @@
   "name": "js-reactivity-benchmark-root",
   "version": "0.0.0",
   "scripts": {
+    "bench": "pnpm --silent --filter js-reactivity-benchmark-node build && node --expose-gc packages/node/dist/index.js",
+    "bench:report": "python3 scripts/report.py",
+    "dev": "pnpm --filter js-reactivity-benchmark-web dev",
+    "build": "pnpm -r run build",
     "format": "prettier --write ."
   },
   "dependencies": {

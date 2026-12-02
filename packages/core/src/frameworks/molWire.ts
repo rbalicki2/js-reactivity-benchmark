@@ -14,12 +14,12 @@ export const molWireFramework: ReactiveFramework = {
     };
   },
   computed: (fn) => {
-    const atom = new Atom("", fn);
+    const atom = new Atom("", () => fn());
     return {
       read: () => atom.sync(),
     };
   },
-  effect: (fn) => toCleanup.push(new Atom("", fn)),
+  effect: (fn) => toCleanup.push(new Atom("", () => fn())),
   withBatch: (fn) => {
     fn();
     Atom.sync();

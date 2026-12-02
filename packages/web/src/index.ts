@@ -1,8 +1,10 @@
 import {
   formatPerfResult,
+  formatBenchmarkResult,
   PerfResult,
   perfResultHeaders,
   runTests,
+  graphBench,
   frameworkInfo,
 } from "js-reactivity-benchmark/src/index";
 
@@ -15,18 +17,10 @@ function logLine(line: string): void {
 
 function logPerfResult(result: PerfResult): void {
   data.push(result);
-  logLine(
-    formatPerfResult({
-      framework: result.framework,
-      test: result.test,
-      time: result.time.toString(),
-    }),
-  );
+  logLine(formatBenchmarkResult(result, (time) => time.toString()));
 }
 
 function graph() {
-  console.log(data);
-
   document.querySelector("table")?.remove();
 
   const tests = [...new Set(data.map((d) => d.test))];
@@ -78,11 +72,9 @@ function graph() {
     "ff2056", // rose-500
   ];
 
-  const maxTime = Math.max(...data.map((x) => x.time));
-
   const groupedData: {
     [key: string]: {
-      [key: string]: number;
+      [key: string]: number | null;
     };
   } = {};
   for (const row of data) {
@@ -91,18 +83,8 @@ function graph() {
     }
     groupedData[row.test][row.framework] = row.time;
   }
-  {
-    // github markdown allows scrolling tables if we have a long string of text with no wrapping
-    // so we just create a bunch of 0s in a row
-    const tr = document.createElement("tr");
-    const td = document.createElement("td");
-    td.innerText = "0".repeat(150);
-    td.colSpan = 3;
-    td.style.display = "none";
-    tr.appendChild(td);
-    tbody.appendChild(tr);
-  }
   for (const test of tests) {
+    const maxTime = Math.max(...Object.values(groupedData[test]).map((time) => time ?? 0));
     let first = true;
     for (const frameworkIndex in frameworks) {
       const framework = frameworks[frameworkIndex];
@@ -121,12 +103,17 @@ function graph() {
       }
       {
         const td = document.createElement("td");
-        const time = groupedData[test][framework] ?? 0;
-        const img = document.createElement("img");
-        img.src = `pngs/${colors[frameworkIndex]}.png`;
-        img.style.width = Math.floor((800 * time) / maxTime) + "px";
-        img.style.height = "20px";
-        td.appendChild(img);
+        const time = groupedData[test][framework];
+        if (time === null) {
+          td.innerText = "skipped";
+        } else if (time !== undefined) {
+          const bar = document.createElement("span");
+          bar.style.display = "inline-block";
+          bar.style.backgroundColor = "#" + colors[frameworkIndex];
+          bar.style.width = Math.max(1, Math.floor((635 * time) / maxTime)) + "px";
+          bar.style.height = "14px";
+          td.append(bar, " " + time.toPrecision(3) + " ms");
+        }
         tr.appendChild(td);
       }
 
@@ -136,9 +123,25 @@ function graph() {
   pre.after(table);
 }
 
-async function main() {
-  logLine(formatPerfResult(perfResultHeaders()));
-  await runTests(frameworkInfo, logPerfResult);
+async function main(group?: "graph-operations") {
+  const actions =
+    document.querySelectorAll<HTMLButtonElement>("button[data-run]");
+  if (Array.from(actions).some((button) => button.disabled)) return;
+  actions.forEach((button) => {
+    button.disabled = true;
+  });
+  try {
+    data = [];
+    pre.innerText = "";
+    document.querySelector("table")?.remove();
+    logLine(formatPerfResult(perfResultHeaders()));
+    const run = group === "graph-operations" ? graphBench : runTests;
+    await run(frameworkInfo, logPerfResult);
+  } finally {
+    actions.forEach((button) => {
+      button.disabled = false;
+    });
+  }
 }
 
 (window as any).main = main;

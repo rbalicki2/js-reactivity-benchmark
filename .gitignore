@@ -4,3 +4,7 @@ dist/
 chrome/
 public/dist/
 isolates-*
+__pycache__/
+results/local/
+results/*/.build/
+results/*/run.log

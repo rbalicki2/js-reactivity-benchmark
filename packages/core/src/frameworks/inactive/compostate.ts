@@ -4,6 +4,7 @@ import { ReactiveFramework } from "../../util/reactiveFramework";
 let toCleanup: (() => void)[] = [];
 export const compostateFramework: ReactiveFramework = {
   name: "Compostate",
+  synchronousValueSubscriptions: true,
   signal: (initialValue) => {
     const [get, set] = signal(initialValue);
     return {
@@ -18,6 +19,7 @@ export const compostateFramework: ReactiveFramework = {
     };
   },
   effect: (fn) => toCleanup.push(syncEffect(fn)),
+  effectWithDispose: syncEffect,
   withBatch: (fn) => batch(fn),
   withBuild: (fn) => createRoot(fn),
   cleanup: () => {

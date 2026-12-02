@@ -50,9 +50,9 @@ export function makeGraph(
     const leaves = rows[rows.length - 1];
     const skipCount = Math.round(leaves.length * (1 - readFraction));
     const readLeaves = removeElems(leaves, skipCount, rand);
-    framework.effect(() => {
+    framework.effect((ctx) => {
       for (const leaf of readLeaves) {
-        leaf.read();
+        leaf.read(ctx);
       }
     });
 
@@ -141,12 +141,12 @@ function makeRow(
     const staticNode = random() < staticFraction;
     if (staticNode) {
       // static node, always reference sources
-      return framework.computed(() => {
+      return framework.computed((ctx) => {
         counter.count++;
 
         let sum = 0;
         for (const src of mySources) {
-          sum += src.read();
+          sum += src.read(ctx);
         }
         return sum;
       });
@@ -154,15 +154,15 @@ function makeRow(
       // dynamic node, drops one of the sources depending on the value of the first element
       const first = mySources[0];
       const tail = mySources.slice(1);
-      const node = framework.computed(() => {
+      const node = framework.computed((ctx) => {
         counter.count++;
-        let sum = first.read();
+        let sum = first.read(ctx);
         const shouldDrop = sum & 0x1;
         const dropDex = sum % tail.length;
 
         for (let i = 0; i < tail.length; i++) {
           if (shouldDrop && i === dropDex) continue;
-          sum += tail[i].read();
+          sum += tail[i].read(ctx);
         }
 
         return sum;

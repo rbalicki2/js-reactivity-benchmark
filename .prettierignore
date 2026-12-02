@@ -5,3 +5,4 @@ chrome/
 public/dist/
 isolates-*
 pnpm-lock.yaml
+vendor/pico-js/

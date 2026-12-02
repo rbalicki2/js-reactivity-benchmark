@@ -12,6 +12,7 @@ let scope: (() => void) | null = null;
 
 export const alienFramework: ReactiveFramework = {
   name: "Alien Signals",
+  synchronousValueSubscriptions: true,
   signal: (initial) => {
     const data = signal(initial);
     return {
@@ -26,6 +27,7 @@ export const alienFramework: ReactiveFramework = {
     };
   },
   effect: (fn) => effect(fn),
+  effectWithDispose: effect,
   withBatch: (fn) => {
     startBatch();
     fn();

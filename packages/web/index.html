@@ -7,7 +7,10 @@
     <link rel="shortcut icon" href="favicon.png" type="image/png" />
   </head>
   <body>
-    <button onclick="main()">Run</button>
+    <button data-run onclick="main()">Run</button>
+    <button data-run onclick="main('graph-operations')">
+      Run graph operations
+    </button>
     <button onclick="graph()">Graph results</button>
     <pre></pre>
     <script type="module" src="./src/index.ts"></script>

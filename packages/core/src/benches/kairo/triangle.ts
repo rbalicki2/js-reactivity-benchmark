@@ -10,17 +10,17 @@ export function triangle(bridge: ReactiveFramework) {
   for (let i = 0; i < width; i++) {
     let c = current;
     list.push(current);
-    current = bridge.computed(() => {
-      return c.read() + 1;
+    current = bridge.computed((ctx) => {
+      return c.read(ctx) + 1;
     });
   }
-  let sum = bridge.computed(() => {
-    return list.map((x) => x.read()).reduce((a, b) => a + b, 0);
+  let sum = bridge.computed((ctx) => {
+    return list.map((x) => x.read(ctx)).reduce((a, b) => a + b, 0);
   });
 
   let callCounter = new Counter();
-  bridge.effect(() => {
-    sum.read();
+  bridge.effect((ctx) => {
+    sum.read(ctx);
     callCounter.count++;
   });
 

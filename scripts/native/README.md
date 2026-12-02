@@ -1,0 +1,11 @@
+# Native benchmark implementations
+
+`python3 scripts/compare-apis.py --output results/local` builds three engines and runs all six process orders. Each block runs Pico, Alien Signals and Preact Signals Core in fresh processes. The 20 original cases use the upstream graph, timings, operation counts and assertions. The 37 added cases each have one implementation per engine. The CSV reports the median times for both libraries in every pair and the paired interval for their relative difference. Each engine’s generated directory contains the actual workload code before bundling.
+
+The build replaces source and computed operations with native calls. Pico passes the computation’s caller directly to each tracked read. Preact uses `.value`, and Alien calls the signal or computed. A single write commits on its own in all three engines. A batch encloses the writes when the application requires one commit. Pico omits an equality check when the input changes on every operation. For upstream loops that can repeat the same source value, Pico checks the source before writing. Every engine has its own bundle.
+
+A single-value listener receives the current value at attachment. Preact calls `subscribe`. Alien calls `effect` with a callback that reads the value. Pico passes the callback to `retainDerivedNode` and delivers the initial value explicitly. Removing a Pico listener releases the native retain. Removing an Alien or Preact listener invokes the native disposer. Multi-input effects read all their inputs. Pico retains a shared projection eagerly when readers also track local state. Preact and Alien use their ordinary computed tracking for those readers.
+
+The added fixtures have separate checked and timed builds. The checked build verifies the application result after every step and records callbacks. Every engine must produce the same listener count for each added case. The timed loops contain no work counters. The harness drains Pico's unused nodes after setup, at completed listener churn, and at fixture teardown. The default scheduler handles any other pending disposal. An ordinary write does not invoke the cleanup routine through the benchmark.
+
+The alternative API rows and the earlier two-library adapter comparison remain available with explicit diagnostic flags. They do not count as additional application workloads.

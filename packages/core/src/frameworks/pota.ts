@@ -9,6 +9,7 @@ import {
 
 export const potaFramework: ReactiveFramework = {
   name: "Pota",
+  synchronousValueSubscriptions: true,
   signal: (initialValue) => {
     const [getter, setter] = createSignal(initialValue);
     return {
@@ -23,6 +24,11 @@ export const potaFramework: ReactiveFramework = {
     };
   },
   effect: (fn) => createEffect(fn),
+  effectWithDispose: (fn) =>
+    createRoot((dispose) => {
+      createEffect(fn);
+      return dispose;
+    }),
   withBatch: (fn) => batch(fn),
   withBuild: (fn) =>
     createRoot((dispose) => {

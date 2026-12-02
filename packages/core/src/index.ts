@@ -1,3 +1,5 @@
+import { graphCases } from "./benches/graphOperations";
+import { graphBench } from "./benches/graphBench";
 import { dynamicBench } from "./benches/reactively/dynamicBench";
 import { cellxbench } from "./benches/cellxBench";
 import { sbench } from "./benches/sBench";
@@ -10,16 +12,26 @@ export type { ReactiveFramework } from "./util/reactiveFramework";
 export {
   perfResultHeaders,
   formatPerfResult,
+  formatBenchmarkResult,
   type PerfResult,
   type PerfResultStrings,
   type PerfResultCallback,
 } from "./util/perfLogging";
 export { frameworkInfo, allFrameworks } from ".//frameworksList";
 export type { FrameworkInfo };
+export { graphBench };
+export {
+  apiGraphCases,
+  graphCases,
+  idiomaticGraphCases,
+  oneTimeReadControls,
+  ownedFieldCases,
+} from "./benches/graphOperations";
 
 export async function runTests(
   frameworkInfo: FrameworkInfo[],
   logPerfResult: PerfResultCallback,
+  mode: "recommended" | "compatibility" = "recommended",
 ) {
   await promiseDelay(0);
 
@@ -35,4 +47,10 @@ export async function runTests(
 
   await dynamicBench(frameworkInfo, logPerfResult);
   await promiseDelay(1000);
+
+  await graphBench(
+    frameworkInfo,
+    logPerfResult,
+    mode === "compatibility" ? graphCases : undefined,
+  );
 }

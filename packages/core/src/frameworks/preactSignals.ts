@@ -4,6 +4,7 @@ import { batch, computed, effect, signal } from "@preact/signals";
 let toCleanup: (() => void)[] = [];
 export const preactSignalFramework: ReactiveFramework = {
   name: "Preact Signals",
+  synchronousValueSubscriptions: true,
   signal: (initialValue) => {
     const s = signal(initialValue);
     return {
@@ -15,9 +16,11 @@ export const preactSignalFramework: ReactiveFramework = {
     const c = computed(fn);
     return {
       read: () => c.value,
+      subscribe: (listener) => c.subscribe(listener),
     };
   },
   effect: (fn) => toCleanup.push(effect(fn)),
+  effectWithDispose: effect,
   withBatch: (fn) => batch(fn),
   withBuild: (fn) => fn(),
   cleanup: () => {

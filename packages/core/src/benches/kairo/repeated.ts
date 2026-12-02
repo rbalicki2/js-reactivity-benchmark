@@ -6,18 +6,18 @@ let size = 30;
 /** repeated observers */
 export function repeatedObservers(bridge: ReactiveFramework) {
   let head = bridge.signal(0);
-  let current = bridge.computed(() => {
+  let current = bridge.computed((ctx) => {
     let result = 0;
     for (let i = 0; i < size; i++) {
       // tbh I think it's meanigless to be this big...
-      result += head.read();
+      result += head.read(ctx);
     }
     return result;
   });
 
   let callCounter = new Counter();
-  bridge.effect(() => {
-    current.read();
+  bridge.effect((ctx) => {
+    current.read(ctx);
     callCounter.count++;
   });
 

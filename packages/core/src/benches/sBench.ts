@@ -1,15 +1,14 @@
 // Inspired by https://github.com/solidjs/solid/blob/main/packages/solid/bench/bench.cjs
 
 import { nextTick } from "../util/asyncUtil";
-import { fastestTest } from "../util/benchRepeat";
 import { PerfResultCallback } from "../util/perfLogging";
-import { Computed, ReactiveFramework, Signal } from "../util/reactiveFramework";
+import { Computed, ReactiveFramework, type ReadContext, Signal } from "../util/reactiveFramework";
 
 const COUNT = 1e5;
 
 function empty() {}
 
-type Reader = () => number;
+type Reader = (ctx?: ReadContext) => number;
 export async function sbench(
   framework: ReactiveFramework,
   logPerfResult: PerfResultCallback,
@@ -208,24 +207,24 @@ export async function sbench(
   }
 
   function createComputation1(s1: Reader) {
-    framework.effect(() => s1());
+    framework.effect((ctx) => s1(ctx));
     return empty;
   }
   function createComputation2(s1: Reader, s2: Reader) {
-    framework.effect(() => s1() + s2());
+    framework.effect((ctx) => s1(ctx) + s2(ctx));
     return empty;
   }
 
   function createComputation4(s1: Reader, s2: Reader, s3: Reader, s4: Reader) {
-    framework.effect(() => s1() + s2() + s3() + s4());
+    framework.effect((ctx) => s1(ctx) + s2(ctx) + s3(ctx) + s4(ctx));
     return empty;
   }
 
   function createComputation1000(ss: Computed<number>[], offset: number) {
-    framework.effect(() => {
+    framework.effect((ctx) => {
       let sum = 0;
       for (let i = 0; i < 1000; i++) {
-        sum += ss[offset + i].read();
+        sum += ss[offset + i].read(ctx);
       }
       return sum;
     });
@@ -234,7 +233,7 @@ export async function sbench(
 
   function update1to1(n: number, sources: Signal<number>[]) {
     let { read: get1, write: set1 } = sources[0];
-    framework.effect(() => get1());
+    framework.effect((ctx) => get1(ctx));
     return () => {
       for (let i = 0; i < n; i++) {
         framework.withBatch(() => {
@@ -247,7 +246,7 @@ export async function sbench(
   function update2to1(n: number, sources: Signal<number>[]) {
     let { read: get1, write: set1 } = sources[0],
       { read: get2 } = sources[1];
-    framework.effect(() => get1() + get2());
+    framework.effect((ctx) => get1(ctx) + get2(ctx));
     return () => {
       for (let i = 0; i < n; i++) {
         framework.withBatch(() => {
@@ -262,7 +261,7 @@ export async function sbench(
       { read: get2 } = sources[1],
       { read: get3 } = sources[2],
       { read: get4 } = sources[3];
-    framework.effect(() => get1() + get2() + get3() + get4());
+    framework.effect((ctx) => get1(ctx) + get2(ctx) + get3(ctx) + get4(ctx));
     return () => {
       for (let i = 0; i < n; i++) {
         framework.withBatch(() => {
@@ -274,10 +273,10 @@ export async function sbench(
 
   function update1000to1(n: number, sources: Signal<number>[]) {
     let { write: set1 } = sources[0];
-    framework.effect(() => {
+    framework.effect((ctx) => {
       let sum = 0;
       for (let i = 0; i < 1000; i++) {
-        sum += sources[i].read();
+        sum += sources[i].read(ctx);
       }
       return sum;
     });
@@ -292,8 +291,8 @@ export async function sbench(
 
   function update1to2(n: number, sources: Signal<number>[]) {
     let { read: get1, write: set1 } = sources[0];
-    framework.effect(() => get1());
-    framework.effect(() => get1());
+    framework.effect((ctx) => get1(ctx));
+    framework.effect((ctx) => get1(ctx));
     return () => {
       for (let i = 0; i < n; i++) {
         framework.withBatch(() => {
@@ -305,10 +304,10 @@ export async function sbench(
 
   function update1to4(n: number, sources: Signal<number>[]) {
     let { read: get1, write: set1 } = sources[0];
-    framework.effect(() => get1());
-    framework.effect(() => get1());
-    framework.effect(() => get1());
-    framework.effect(() => get1());
+    framework.effect((ctx) => get1(ctx));
+    framework.effect((ctx) => get1(ctx));
+    framework.effect((ctx) => get1(ctx));
+    framework.effect((ctx) => get1(ctx));
     return () => {
       for (let i = 0; i < n; i++) {
         framework.withBatch(() => {
@@ -321,7 +320,7 @@ export async function sbench(
   function update1to1000(n: number, sources: Signal<number>[]) {
     const { read: get1, write: set1 } = sources[0];
     for (let i = 0; i < 1000; i++) {
-      framework.effect(() => get1());
+      framework.effect((ctx) => get1(ctx));
     }
     return () => {
       for (let i = 0; i < n / 10; i++) {

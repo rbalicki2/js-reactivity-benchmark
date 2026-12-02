@@ -1,4 +1,4 @@
-import { FrameworkInfo, TestConfig } from "./frameworkTypes";
+import { TestConfig } from "./frameworkTypes";
 
 export interface TestResult {
   sum: number;
@@ -11,24 +11,16 @@ export interface TimingResult<T> {
 }
 
 export function verifyBenchResult(
-  perfFramework: FrameworkInfo,
   config: TestConfig,
   timedResult: TimingResult<TestResult>,
-): void {
-  const { testPullCounts, framework } = perfFramework;
+): string | undefined {
   const { expected } = config;
   const { result } = timedResult;
 
-  if (expected.sum) {
-    console.assert(
-      result.sum == expected.sum,
-      `sum ${framework.name} ${config.name} result:${result.sum} expected:${expected.sum}`,
-    );
+  if (expected.sum !== undefined && result.sum !== expected.sum) {
+    return `expected sum ${expected.sum}, got ${result.sum}`;
   }
-  if (expected.count && (config.readFraction === 1 || testPullCounts)) {
-    console.assert(
-      result.count === expected.count,
-      `count ${framework.name} ${config.name} result:${result.count} expected:${expected.count}`,
-    );
+  if (expected.count !== undefined && result.count !== expected.count) {
+    return `expected ${expected.count} computations, got ${result.count}`;
   }
 }

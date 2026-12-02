@@ -52,12 +52,12 @@ export async function dynamicBench(
       framework.cleanup();
       if (globalThis.gc) (gc!(), gc!());
 
+      const failure = verifyBenchResult(config, timedResult);
       logPerfResult({
         framework: framework.name,
         test: makeTitle(config) + (config.name ? ` (${config.name})` : ""),
-        time: timedResult.time,
+        ...(failure ? { time: null, skip: "failed check: " + failure } : { time: timedResult.time }),
       });
-      verifyBenchResult(frameworkTest, config, timedResult);
     }
   }
 }

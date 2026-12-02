@@ -23,6 +23,11 @@ export const xReactivityFramework: ReactiveFramework = {
     };
   },
   effect: (fn) => createEffect(fn, () => {}),
+  effectWithDispose: (fn) =>
+    createRoot((dispose) => {
+      createEffect(fn, () => {});
+      return dispose;
+    }),
   withBatch: (fn) => {
     fn();
     flush();

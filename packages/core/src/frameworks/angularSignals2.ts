@@ -70,6 +70,10 @@ export const angularFramework: ReactiveFramework = {
   effect: (fn) => {
     effect(fn, injectorObj);
   },
+  effectWithDispose: (fn) => {
+    const ref = effect(fn, injectorObj);
+    return () => ref.destroy();
+  },
   withBatch: (fn) => {
     fn();
     scheduler.flush();

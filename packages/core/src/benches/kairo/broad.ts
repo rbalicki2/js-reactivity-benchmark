@@ -7,14 +7,14 @@ export function broadPropagation(bridge: ReactiveFramework) {
   let last = head as Computed<number>;
   let callCounter = new Counter();
   for (let i = 0; i < 50; i++) {
-    let current = bridge.computed(() => {
-      return head.read() + i;
+    let current = bridge.computed((ctx) => {
+      return head.read(ctx) + i;
     });
-    let current2 = bridge.computed(() => {
-      return current.read() + 1;
+    let current2 = bridge.computed((ctx) => {
+      return current.read(ctx) + 1;
     });
-    bridge.effect(() => {
-      current2.read();
+    bridge.effect((ctx) => {
+      current2.read(ctx);
       callCounter.count++;
     });
     last = current2;

@@ -8,17 +8,17 @@ export function diamond(bridge: ReactiveFramework) {
   let current: Computed<number>[] = [];
   for (let i = 0; i < width; i++) {
     current.push(
-      bridge.computed(() => {
-        return head.read() + 1;
+      bridge.computed((ctx) => {
+        return head.read(ctx) + 1;
       }),
     );
   }
-  let sum = bridge.computed(() => {
-    return current.map((x) => x.read()).reduce((a, b) => a + b, 0);
+  let sum = bridge.computed((ctx) => {
+    return current.map((x) => x.read(ctx)).reduce((a, b) => a + b, 0);
   });
   let callCounter = new Counter();
-  bridge.effect(() => {
-    sum.read();
+  bridge.effect((ctx) => {
+    sum.read(ctx);
     callCounter.count++;
   });
 

@@ -28,6 +28,10 @@ export const svelteFramework: ReactiveFramework = {
   effect: (fn) => {
     $.render_effect(fn);
   },
+  effectWithDispose: (fn) =>
+    $.effect_root(() => {
+      $.render_effect(fn);
+    }),
   withBatch: (fn) => $.flush(fn),
   withBuild: <T>(fn: () => T): T => {
     let res: T | undefined;
