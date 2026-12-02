@@ -1,4 +1,3 @@
-import { refreshQueue } from '../batch/flush';
 import {
   UNCOMPUTED,
   DIRTY,
@@ -176,7 +175,7 @@ function verifyDerivedDependencies(
   }
 }
 
-export function refreshNodeAndRecordChange(
+function refreshNodeAndRecordChange(
   flushQueue: Array<MutableDerivedNode<unknown>>,
   node: MutableDerivedNode<unknown>,
 ): void {
@@ -210,4 +209,24 @@ function refreshNodeIfItHasCallback(
     case UNCOMPUTED:
       return UNCHANGED;
   }
+}
+
+/**
+ * While the flush refreshes A, A's computation can read B before B's turn
+ * in the queue. That read refreshes B immediately. If B changes, the pull
+ * uses this same queue for B's affected readers and records B for notification.
+ * The refresh loop clears this reference before callbacks run.
+ */
+let refreshQueue: Array<MutableDerivedNode<unknown>> | undefined;
+
+export function refreshNodesInFlushQueue(
+  flushQueue: Array<MutableDerivedNode<unknown>>,
+): void {
+  refreshQueue = flushQueue;
+  // Refresh can append downstream callbacks. Read the current length so
+  // every queued node has its final value before the first notification.
+  for (let index = 0; index < flushQueue.length; index += 1) {
+    refreshNodeAndRecordChange(flushQueue, flushQueue[index]!);
+  }
+  refreshQueue = undefined;
 }

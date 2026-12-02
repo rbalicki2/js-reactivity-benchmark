@@ -11,7 +11,7 @@ import type {
   Retain,
 } from '../graph/nodes';
 import { addToCleanupQueue } from '../disposal/cleanup';
-import { getCurrentDerivedValue } from '../graph/pull';
+import { getCurrentDerivedValue } from '../graph/refresh';
 import { scheduleCleanupIfRequested } from '../disposal/schedule';
 
 /**

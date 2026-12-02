@@ -1,7 +1,7 @@
 import { disposeMarkedUnneededNodes } from '../disposal/cleanup';
 import { markedUnneededCount } from '../graph/marking';
 import type { MutableDerivedNode } from '../graph/nodes';
-import { refreshNodeAndRecordChange } from '../graph/pull';
+import { refreshNodesInFlushQueue } from '../graph/refresh';
 import { FLUSH_IDLE, FLUSH_RUNNING } from '../state';
 import { notifyRetainsOfChangedNodes } from './notifications';
 
@@ -27,24 +27,4 @@ export function refreshQueuedNodesAndNotifyCallbacks(
   }
   notifyRetainsOfChangedNodes();
   flushState = FLUSH_IDLE;
-}
-
-/**
- * While the flush refreshes A, A's computation can read B before B's turn
- * in the queue. That read refreshes B immediately. If B changes, the pull
- * uses this same queue for B's affected readers and records B for notification.
- * The refresh loop clears this reference before callbacks run.
- */
-export let refreshQueue: Array<MutableDerivedNode<unknown>> | undefined;
-
-function refreshNodesInFlushQueue(
-  flushQueue: Array<MutableDerivedNode<unknown>>,
-): void {
-  refreshQueue = flushQueue;
-  // Refresh can append downstream callbacks. Read the current length so
-  // every queued node has its final value before the first notification.
-  for (let index = 0; index < flushQueue.length; index += 1) {
-    refreshNodeAndRecordChange(flushQueue, flushQueue[index]!);
-  }
-  refreshQueue = undefined;
 }

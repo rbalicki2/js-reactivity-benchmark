@@ -1,7 +1,7 @@
 {
   "engines": {
     "alien-signals": "07f650da9b8353b4c3a2c52ce87c8d28ed89e5d98bc2a3f474ee518e957a3d5e",
-    "pico-js": "4271813e5d20e1be8de0d15e8d606dff22b10b84cb8baf22bfdda2f84982b22b",
+    "pico-js": "98d514dd97eceadcc71bf5380bc5a99b7d0f449c871d2e6f8293830091a6c718",
     "preact-signals": "5948e22f287047d9277ec786f2ac76326af314d65cf6860fed6bc504e6d8dc16"
   },
   "lockfile_sha256": "b97891e7a8376d48c5c8db450f8970056577f74cb6520da84a494c11775db15f",

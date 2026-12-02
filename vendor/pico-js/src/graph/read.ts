@@ -17,7 +17,7 @@ import {
   removeEdgeFromDerivedDependents,
   removeEdgeFromSourceDependents,
 } from './edges';
-import { getCurrentDerivedValue } from './pull';
+import { getCurrentDerivedValue } from './refresh';
 
 /**
  * Returns the value of `source` and records it as a dependency of
