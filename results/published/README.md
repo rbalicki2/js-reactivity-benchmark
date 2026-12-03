@@ -2,7 +2,7 @@
 
 ## JS Reactivity Benchmark rankings
 
-Pico finished first on 35 of 57 workloads and in the top three on 52. The adapter cohort used five fresh Node processes per library on an Apple M5 Pro with Node 24.12.0. The 15 libraries include stock r3. r3 had a qualifying timing on 46 workloads, lacked adapter support on eight, and failed correctness checks on three.
+Pico finished first on 35 of 57 workloads and in the top three on 52. The adapter cohort used five fresh Node processes per library on an Apple M5 Pro with Node 24.12.0. The 15 libraries include stock r3. Pico had the lower median on 37 of the 46 workloads with valid timings for both libraries. r3 had the lower median on nine. Its adapter lacked support for eight other workloads and failed correctness checks on three.
 
 | Workloads | First | Second | Third | Fourth | Seventh | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
