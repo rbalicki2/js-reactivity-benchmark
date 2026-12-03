@@ -1,0 +1,464 @@
+{
+  "pico": [
+    {
+      "workload": "createSignals",
+      "elapsed_ms": 0.24945799999999707
+    },
+    {
+      "workload": "createComputations",
+      "elapsed_ms": 20.584918000000073
+    },
+    {
+      "workload": "updateSignals",
+      "elapsed_ms": 134.18400100000008
+    },
+    {
+      "workload": "avoidablePropagation",
+      "elapsed_ms": 79.27275000000003
+    },
+    {
+      "workload": "broadPropagation",
+      "elapsed_ms": 45.355500000000006
+    },
+    {
+      "workload": "deepPropagation",
+      "elapsed_ms": 16.899124999999998
+    },
+    {
+      "workload": "diamond",
+      "elapsed_ms": 55.997208
+    },
+    {
+      "workload": "mux",
+      "elapsed_ms": 47.62241699999993
+    },
+    {
+      "workload": "repeatedObservers",
+      "elapsed_ms": 10.233666999999997
+    },
+    {
+      "workload": "triangle",
+      "elapsed_ms": 15.188874999999996
+    },
+    {
+      "workload": "unstable",
+      "elapsed_ms": 7.0211670000000055
+    },
+    {
+      "workload": "molBench",
+      "elapsed_ms": 12.471040999999985
+    },
+    {
+      "workload": "cellx1000",
+      "elapsed_ms": 2.039165000000011
+    },
+    {
+      "workload": "cellx2500",
+      "elapsed_ms": 4.7638760000000175
+    },
+    {
+      "workload": "2-10x5 - lazy80%",
+      "elapsed_ms": 71.45608299999998
+    },
+    {
+      "workload": "6-10x10 - dyn25% - lazy80%",
+      "elapsed_ms": 51.443291999999985
+    },
+    {
+      "workload": "4-1000x12 - dyn5%",
+      "elapsed_ms": 111.84258399999999
+    },
+    {
+      "workload": "25-1000x5",
+      "elapsed_ms": 127.43162500000005
+    },
+    {
+      "workload": "3-5x500",
+      "elapsed_ms": 38.82970900000001
+    },
+    {
+      "workload": "6-100x15 - dyn50%",
+      "elapsed_ms": 79.541334
+    },
+    {
+      "workload": "moveBetweenEffects",
+      "elapsed_ms": 0.041616077720207256
+    },
+    {
+      "workload": "replaceEffect dispose first",
+      "elapsed_ms": 0.008269135349288482
+    },
+    {
+      "workload": "replaceEffect create first",
+      "elapsed_ms": 0.007334223646723649
+    },
+    {
+      "workload": "hideAndShow",
+      "elapsed_ms": 0.043146224592220825
+    },
+    {
+      "workload": "effectChurn write after dispose 100",
+      "elapsed_ms": 0.06272447457627116
+    },
+    {
+      "workload": "effectChurn write before dispose 100",
+      "elapsed_ms": 0.06793638107416883
+    },
+    {
+      "workload": "effectChurn write after dispose 10000",
+      "elapsed_ms": 0.5952209245283023
+    },
+    {
+      "workload": "effectChurn write before dispose 10000",
+      "elapsed_ms": 0.6373619791666668
+    },
+    {
+      "workload": "writesAfterChurn 0",
+      "elapsed_ms": 0.0018370363738633173
+    },
+    {
+      "workload": "writesAfterChurn 100",
+      "elapsed_ms": 0.0019520855039189293
+    },
+    {
+      "workload": "writesAfterChurn 10000",
+      "elapsed_ms": 0.0019210908096280097
+    },
+    {
+      "workload": "unobservedComputed 1",
+      "elapsed_ms": 0.03571297429620563
+    },
+    {
+      "workload": "unobservedComputed 100",
+      "elapsed_ms": 0.0003390036521867124
+    },
+    {
+      "workload": "unobservedComputed 10000",
+      "elapsed_ms": 6.725989325400297e-05
+    },
+    {
+      "workload": "reorder 2",
+      "elapsed_ms": 0.04491100862068965
+    },
+    {
+      "workload": "reorder 100",
+      "elapsed_ms": 0.01825298130169003
+    },
+    {
+      "workload": "reorder 10000",
+      "elapsed_ms": 0.5302605421686748
+    },
+    {
+      "workload": "repeatedBatchWrites 100",
+      "elapsed_ms": 0.007784559737347852
+    },
+    {
+      "workload": "writesThenRead 100",
+      "elapsed_ms": 0.0063585981308411175
+    },
+    {
+      "workload": "repeatedBatchWrites 10000",
+      "elapsed_ms": 0.07199605714285713
+    },
+    {
+      "workload": "writesThenRead 10000",
+      "elapsed_ms": 0.04635331159420289
+    },
+    {
+      "workload": "projectedField rare 1",
+      "elapsed_ms": 0.013262888238289203
+    },
+    {
+      "workload": "projectedField rare 10",
+      "elapsed_ms": 0.014226216791979945
+    },
+    {
+      "workload": "projectedField rare 100",
+      "elapsed_ms": 0.015894328472222222
+    },
+    {
+      "workload": "projectedField rare 1000",
+      "elapsed_ms": 0.0319375
+    },
+    {
+      "workload": "projectedField always 1",
+      "elapsed_ms": 0.005417929771378048
+    },
+    {
+      "workload": "projectedField always 10",
+      "elapsed_ms": 0.008653310892282962
+    },
+    {
+      "workload": "projectedField always 100",
+      "elapsed_ms": 0.034548144992526154
+    },
+    {
+      "workload": "projectedField always 1000",
+      "elapsed_ms": 0.32882282608695657
+    },
+    {
+      "workload": "projectedField rare + local 1",
+      "elapsed_ms": 0.008662733333333335
+    },
+    {
+      "workload": "projectedField rare + local 10",
+      "elapsed_ms": 0.009248842592592593
+    },
+    {
+      "workload": "projectedField rare + local 100",
+      "elapsed_ms": 0.01257764237804878
+    },
+    {
+      "workload": "projectedField rare + local 1000",
+      "elapsed_ms": 0.05887669543650795
+    },
+    {
+      "workload": "projectedField stable + local 1",
+      "elapsed_ms": 0.008597959217877095
+    },
+    {
+      "workload": "projectedField stable + local 10",
+      "elapsed_ms": 0.008840768056968462
+    },
+    {
+      "workload": "projectedField stable + local 100",
+      "elapsed_ms": 0.009475723140495869
+    },
+    {
+      "workload": "projectedField stable + local 1000",
+      "elapsed_ms": 0.008727272727272726
+    }
+  ],
+  "r3": [
+    {
+      "workload": "createSignals",
+      "elapsed_ms": 0.1253330000000048
+    },
+    {
+      "workload": "createComputations",
+      "elapsed_ms": 10.707707999999883
+    },
+    {
+      "workload": "updateSignals",
+      "elapsed_ms": 141.54954199999997
+    },
+    {
+      "workload": "avoidablePropagation",
+      "elapsed_ms": 61.95445900000004
+    },
+    {
+      "workload": "broadPropagation",
+      "elapsed_ms": 50.045500000000004
+    },
+    {
+      "workload": "deepPropagation",
+      "elapsed_ms": 21.864958
+    },
+    {
+      "workload": "diamond",
+      "elapsed_ms": 54.65808300000003
+    },
+    {
+      "workload": "mux",
+      "elapsed_ms": 42.77750000000003
+    },
+    {
+      "workload": "repeatedObservers",
+      "elapsed_ms": 10.364416000000006
+    },
+    {
+      "workload": "triangle",
+      "elapsed_ms": 16.44295799999999
+    },
+    {
+      "workload": "unstable",
+      "elapsed_ms": 11.738833999999997
+    },
+    {
+      "workload": "molBench",
+      "elapsed_ms": 14.915958000000018
+    },
+    {
+      "workload": "cellx1000",
+      "elapsed_ms": 2.0531249999999908
+    },
+    {
+      "workload": "cellx2500",
+      "elapsed_ms": 4.130373999999996
+    },
+    {
+      "workload": "2-10x5 - lazy80%",
+      "elapsed_ms": null,
+      "exclusion": "failed check: expected 3480000 computations, got 8400000"
+    },
+    {
+      "workload": "6-10x10 - dyn25% - lazy80%",
+      "elapsed_ms": null,
+      "exclusion": "failed check: expected 1155000 computations, got 1290000"
+    },
+    {
+      "workload": "4-1000x12 - dyn5%",
+      "elapsed_ms": 89.492167
+    },
+    {
+      "workload": "25-1000x5",
+      "elapsed_ms": 127.9156670000001
+    },
+    {
+      "workload": "3-5x500",
+      "elapsed_ms": 34.28166699999997
+    },
+    {
+      "workload": "6-100x15 - dyn50%",
+      "elapsed_ms": 80.25304199999994
+    },
+    {
+      "workload": "moveBetweenEffects",
+      "elapsed_ms": 0.035841749448123614
+    },
+    {
+      "workload": "replaceEffect dispose first",
+      "elapsed_ms": 0.041820212389380496
+    },
+    {
+      "workload": "replaceEffect create first",
+      "elapsed_ms": 0.029419854035087702
+    },
+    {
+      "workload": "hideAndShow",
+      "elapsed_ms": 0.042933951965065484
+    },
+    {
+      "workload": "effectChurn write after dispose 100",
+      "elapsed_ms": 0.1579042313432836
+    },
+    {
+      "workload": "effectChurn write before dispose 100",
+      "elapsed_ms": 0.19939241044776115
+    },
+    {
+      "workload": "effectChurn write after dispose 10000",
+      "elapsed_ms": 1.5045288461538462
+    },
+    {
+      "workload": "effectChurn write before dispose 10000",
+      "elapsed_ms": 2.0727083750000013
+    },
+    {
+      "workload": "writesAfterChurn 0",
+      "elapsed_ms": 0.012641186340307939
+    },
+    {
+      "workload": "writesAfterChurn 100",
+      "elapsed_ms": 0.00538462740196844
+    },
+    {
+      "workload": "writesAfterChurn 10000",
+      "elapsed_ms": 0.005944742739302285
+    },
+    {
+      "workload": "unobservedComputed 1",
+      "elapsed_ms": 0.08675897277227722
+    },
+    {
+      "workload": "unobservedComputed 100",
+      "elapsed_ms": 0.02448559451084551
+    },
+    {
+      "workload": "unobservedComputed 10000",
+      "elapsed_ms": 0.5671504583333333
+    },
+    {
+      "workload": "reorder 2",
+      "elapsed_ms": 0.05794597701149423
+    },
+    {
+      "workload": "reorder 100",
+      "elapsed_ms": 0.0978072943548387
+    },
+    {
+      "workload": "reorder 10000",
+      "elapsed_ms": 183.574791
+    },
+    {
+      "workload": "repeatedBatchWrites 100",
+      "elapsed_ms": 0.0121634050668944
+    },
+    {
+      "workload": "writesThenRead 100",
+      "elapsed_ms": 0.05089824999999999
+    },
+    {
+      "workload": "repeatedBatchWrites 10000",
+      "elapsed_ms": 0.11108910579345091
+    },
+    {
+      "workload": "writesThenRead 10000",
+      "elapsed_ms": 0.558465191780822
+    },
+    {
+      "workload": "projectedField rare 1",
+      "elapsed_ms": 0.013053928217821786
+    },
+    {
+      "workload": "projectedField rare 10",
+      "elapsed_ms": 0.01457661214652957
+    },
+    {
+      "workload": "projectedField rare 100",
+      "elapsed_ms": 0.019020985401459845
+    },
+    {
+      "workload": "projectedField rare 1000",
+      "elapsed_ms": 0.08126991989664083
+    },
+    {
+      "workload": "projectedField always 1",
+      "elapsed_ms": 0.006157298782298785
+    },
+    {
+      "workload": "projectedField always 10",
+      "elapsed_ms": 0.015774238095238095
+    },
+    {
+      "workload": "projectedField always 100",
+      "elapsed_ms": 0.10543026804123713
+    },
+    {
+      "workload": "projectedField always 1000",
+      "elapsed_ms": 1.28366928125
+    },
+    {
+      "workload": "projectedField rare + local 1",
+      "elapsed_ms": 0.008081553035982002
+    },
+    {
+      "workload": "projectedField rare + local 10",
+      "elapsed_ms": 0.008216096802841915
+    },
+    {
+      "workload": "projectedField rare + local 100",
+      "elapsed_ms": 0.011451991421568624
+    },
+    {
+      "workload": "projectedField rare + local 1000",
+      "elapsed_ms": 0.048913259958071255
+    },
+    {
+      "workload": "projectedField stable + local 1",
+      "elapsed_ms": 0.008306737896825397
+    },
+    {
+      "workload": "projectedField stable + local 10",
+      "elapsed_ms": 0.008257102134927419
+    },
+    {
+      "workload": "projectedField stable + local 100",
+      "elapsed_ms": 0.008057463002436052
+    },
+    {
+      "workload": "projectedField stable + local 1000",
+      "elapsed_ms": 0.008189279391424616
+    }
+  ]
+}

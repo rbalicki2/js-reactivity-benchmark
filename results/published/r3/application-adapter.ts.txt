@@ -1,0 +1,69 @@
+import {
+  computed,
+  read,
+  setSignal,
+  signal,
+  stabilize,
+  type Computed,
+  type Signal,
+} from 'milomg-r3';
+
+export const engineName = 'r3';
+export type Ctx = undefined;
+export type Source<T> = Signal<T>;
+export type Derived<T> = Computed<T>;
+export type Batch = undefined;
+export type Subscription = Computed<void>;
+
+export const createSource = signal;
+export const peekSource = read;
+
+export function readDerived<T>(_context: Ctx, node: Derived<T>): T {
+  return read(node);
+}
+
+export function readSource<T>(_context: Ctx, source: Source<T>): T {
+  return read(source);
+}
+
+export function writeSource<T>(_batch: Batch, source: Source<T>, value: T): void {
+  setSignal(source, value);
+}
+
+export function createDerived<T>(computation: (ctx: Ctx, previous: T | undefined) => T): Derived<T> {
+  let previous: T | undefined;
+  return computed(() => {
+    previous = computation(undefined, previous);
+    return previous;
+  });
+}
+
+export const createSelector = createDerived;
+export const pullDerived = read;
+
+export function subscribe<T>(node: Derived<T>, render: (value: T) => void): Subscription {
+  return computed(() => {
+    render(read(node));
+  });
+}
+
+export function runEvent(handler: (batch: Batch) => void): void {
+  try {
+    handler(undefined);
+  } finally {
+    stabilize();
+  }
+}
+
+export function unsubscribe(): never {
+  throw new Error('The pinned r3 API has no native subscription disposer. This adapter accepts fixed subscribers only.');
+}
+
+export function disposeDerived(): never {
+  throw new Error('The pinned r3 API has no native derived-node disposer. This adapter accepts fixed graphs only.');
+}
+
+export function collectGarbage(): void {}
+export function idlePoint(): void {}
+export function disposeAfterSetup(): void {}
+export function disposeEverything(): void {}

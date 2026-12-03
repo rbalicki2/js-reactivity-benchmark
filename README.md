@@ -8,6 +8,8 @@ The adapter suite runs Alien Signals, Angular Signals, Compostate, MobX, Pico, P
 
 ## Results
 
+The [Pico benchmark results](results/published/README.md) collect the adapter ranks, Isograph application results, direct API comparisons and r3 eligibility checks.
+
 The published run used Node 24.12.0 on an Apple M5 Pro. The environment records the exact library versions, including [the Pico source measured in this run](vendor/pico-js/README.md).
 
 The adapter runner executes all 57 workloads against 15 libraries. The bars show median milliseconds across five fresh Node processes per library. Each workload has its own linear scale. Shorter bars mean faster execution. The full results include every workload, the reason for each missing time and the Node and package versions used in the run. [Adapter results](results/published/adapters.md) · [Exclusions](results/published/exclusions.csv) · [Environment](results/published/environment.json)

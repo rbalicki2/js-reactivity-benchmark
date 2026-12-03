@@ -1,0 +1,230 @@
+[
+  {
+    "scenario": "S1",
+    "parameter": "",
+    "eligible": false,
+    "reason": "A first read of a lazily discovered nested resolver returns undefined"
+  },
+  {
+    "scenario": "S2",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S3a",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S3b",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S4a",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S4b",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S5a",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S5b",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S6a",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S6b",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S7",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S8",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S9a",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S9b",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S10",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S13",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S14",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S15a",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S15b",
+    "parameter": "",
+    "eligible": false,
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "scenario": "S12",
+    "parameter": "50",
+    "eligible": false,
+    "reason": "A first read of a lazily discovered nested resolver returns undefined"
+  },
+  {
+    "scenario": "S12",
+    "parameter": "200",
+    "eligible": false,
+    "reason": "A first read of a lazily discovered nested resolver returns undefined"
+  },
+  {
+    "scenario": "S12",
+    "parameter": "1000",
+    "eligible": false,
+    "reason": "A first read of a lazily discovered nested resolver returns undefined"
+  },
+  {
+    "scenario": "S16",
+    "parameter": "1",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  },
+  {
+    "scenario": "S16",
+    "parameter": "10",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  },
+  {
+    "scenario": "S16",
+    "parameter": "100",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  },
+  {
+    "scenario": "S16",
+    "parameter": "1000",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  },
+  {
+    "scenario": "S16c",
+    "parameter": "1",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  },
+  {
+    "scenario": "S16c",
+    "parameter": "10",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  },
+  {
+    "scenario": "S16c",
+    "parameter": "100",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  },
+  {
+    "scenario": "S16c",
+    "parameter": "1000",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  },
+  {
+    "scenario": "S16r",
+    "parameter": "1",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  },
+  {
+    "scenario": "S16r",
+    "parameter": "10",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  },
+  {
+    "scenario": "S16r",
+    "parameter": "100",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  },
+  {
+    "scenario": "S16r",
+    "parameter": "1000",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  },
+  {
+    "scenario": "S16v",
+    "parameter": "1",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  },
+  {
+    "scenario": "S16v",
+    "parameter": "10",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  },
+  {
+    "scenario": "S16v",
+    "parameter": "100",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  },
+  {
+    "scenario": "S16v",
+    "parameter": "1000",
+    "eligible": true,
+    "reason": "Matched seed-1 outputs"
+  }
+]

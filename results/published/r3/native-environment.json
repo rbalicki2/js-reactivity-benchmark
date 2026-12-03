@@ -1,0 +1,46 @@
+{
+  "node": "v24.12.0",
+  "worker": "4d33222ec8d7a6c81d46fa0e8b246dfc5e402e910721ddaf36317970dd7dab0a",
+  "build": "f1336b9f1432cadba645966a1c1c5ca4c536c5b1040812e9954ccd721d58a193",
+  "suite_base": "c1bdfdc32c7cb8ce57dd64689273804d9d11ee9c",
+  "source_revision": "bda2081de3973c43cf45f8b1fc7c271852af8525",
+  "published": {
+    "commit": "5ebebf26db9392b43aa3c33f2bd2388a74ac0f78",
+    "esm_sha256": "a997ab7b7cbc49094bde24eebfcfa6d449c9cbecdb8d8379af1a55808c073912"
+  },
+  "r3_revision": "451bd307d851e500d52ebb31bbd8b2216ef534c4",
+  "r3_exclusions": {
+    "2-10x5 - lazy80%": "failed check: expected 3480000 computations, got 8400000",
+    "6-10x10 - dyn25% - lazy80%": "failed check: expected 1155000 computations, got 1290000"
+  },
+  "bundles_sha256": {
+    "published": "e06e72d2d6d2417218d7a272f73e67a92045bab23fecddd467949565ecd14a00",
+    "r3": "4431d86b4141a578b844556fa33f15fa1751cfa7e6422504f4740ee4c1a78934"
+  },
+  "orders": [
+    [
+      "pico",
+      "r3"
+    ],
+    [
+      "r3",
+      "pico"
+    ],
+    [
+      "pico",
+      "r3"
+    ],
+    [
+      "pico",
+      "r3"
+    ],
+    [
+      "r3",
+      "pico"
+    ],
+    [
+      "r3",
+      "pico"
+    ]
+  ]
+}

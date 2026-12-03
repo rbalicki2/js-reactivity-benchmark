@@ -1,0 +1,112 @@
+[
+  {
+    "case": "S1",
+    "variant": "r3",
+    "reason": "A first read of a lazily discovered nested resolver returns undefined"
+  },
+  {
+    "case": "S2",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S3a",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S3b",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S4a",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S4b",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S5a",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S5b",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S6a",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S6b",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S7",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S8",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S9a",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S9b",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S10",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S13",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S14",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S15a",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S15b",
+    "variant": "r3",
+    "reason": "Requires unmounting and remounting cached reads"
+  },
+  {
+    "case": "S12-50",
+    "variant": "r3",
+    "reason": "A first read of a lazily discovered nested resolver returns undefined"
+  },
+  {
+    "case": "S12-200",
+    "variant": "r3",
+    "reason": "A first read of a lazily discovered nested resolver returns undefined"
+  },
+  {
+    "case": "S12-1000",
+    "variant": "r3",
+    "reason": "A first read of a lazily discovered nested resolver returns undefined"
+  }
+]

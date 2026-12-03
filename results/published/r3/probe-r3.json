@@ -1,0 +1,1 @@
+{"exports":["ReactiveFlags","computed","getContext","increaseHeapSize","onCleanup","read","setSignal","signal","stabilize"],"whileUnmounted":1,"remounted":1,"directSourceOracle":2,"freshReplacement":2,"nestedReadBeforeStabilize":"undefined","nestedReadAfterStabilize":7,"oldDeliveries":1,"remountedWithFreshLeaf":3}
