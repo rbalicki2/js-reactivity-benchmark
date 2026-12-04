@@ -3,12 +3,11 @@ import {
   effect,
   EffectScope,
   effectScope,
-  ReactiveEffect,
   shallowRef,
 } from "@vue/reactivity";
 import { ReactiveFramework } from "../../util/reactiveFramework";
 
-let scheduled = [] as ReactiveEffect[];
+let scheduled: Array<() => void> = [];
 let scope: EffectScope | null = null;
 export const vueReactivityFramework: ReactiveFramework = {
   name: "Vue",
@@ -25,15 +24,8 @@ export const vueReactivityFramework: ReactiveFramework = {
       read: () => c.value,
     };
   },
-  effect: scheduleEffect,
-  effectWithDispose: (fn) => {
-    const runner = scheduleEffect(fn);
-    return () => {
-      runner.effect.stop();
-      if (scheduled.length)
-        scheduled = scheduled.filter((job) => job !== runner.effect);
-    };
-  },
+  effect(fn) { scheduleEffect(fn); },
+  effectWithDispose: scheduleEffect,
   withBatch: (fn) => {
     fn();
     flushEffects();
@@ -50,13 +42,25 @@ export const vueReactivityFramework: ReactiveFramework = {
 
 function flushEffects() {
   while (scheduled.length) {
-    scheduled.pop()!.run();
+    scheduled.pop()!();
   }
 }
 
 function scheduleEffect(fn: () => void) {
+  let queued = false;
+  function run() {
+    queued = false;
+    runner();
+  }
   const runner = effect(fn, {
-    scheduler: () => scheduled.push(runner.effect),
+    scheduler() {
+      if (queued) return;
+      queued = true;
+      scheduled.push(run);
+    },
   });
-  return runner;
+  return () => {
+    runner.effect.stop();
+    if (queued) scheduled = scheduled.filter((job) => job !== run);
+  };
 }
