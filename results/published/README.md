@@ -12,6 +12,10 @@ Pico finished first on 35 of 57 workloads and in the top three on 52. The adapte
 
 Pico's rank is one plus the number of qualifying median times strictly below Pico's median. The calculation uses the unrounded values and excludes timings that failed a workload check or lacked adapter support. The first 20 distinct workloads in the CSV are the original suite. The report uses Pico `088e3e0b1` and stock r3 `451bd307`. [Per-workload ranks](pico-adapter-ranks.csv) · [All library medians](adapters.md) · [Full-precision CSV](adapter.csv) · [Raw process records](adapter-records/) · [Exclusions](exclusions.csv) · [Environment and library revisions](environment.json) · [Reproduction instructions](../../README.md#run-the-benchmarks)
 
+## Response batches
+
+The [256-source response benchmark](response-batches/README.md) measures one subscriber reading the committed response after 256 distinct writes. It has five process blocks for 15 adapters and eight blocks for four native implementations. The 57-workload ranking above predates this measurement and uses its original Pico revision.
+
 ## Isograph application comparison
 
 Of the 21 completed application cases, the original PR benchmark found 11 faster, one slower, and nine inconclusive for Pico against Alien Signals. Against Preact Signals Core it found 12 faster, zero slower, and nine inconclusive. Counts use one primary event latency per case and a pointwise paired 95% interval. The application and projection comparison pinned Pico `26644a430`, Alien Signals 3.2.1 and Preact Signals Core 1.14.5. [Application and projection timings with intervals](application.md) · [Additional reactivity suites](application-reactivity-suites.md) · [Full-precision estimates and detailed metrics](https://raw.githubusercontent.com/rbalicki2/js-reactivity-benchmark/405dca72262bc0d6b9feb35b1064fad3fbc408af/b/all.csv) · [Original PR report](https://github.com/isographlabs/isograph/pull/1027#issuecomment-7286974637)

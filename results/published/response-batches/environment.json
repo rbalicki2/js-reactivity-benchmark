@@ -1,0 +1,170 @@
+{
+  "system": "macOS-26.5.2-arm64-arm-64bit",
+  "node": "v24.12.0",
+  "versions": {
+    "@amadeus-it-group/tansu": "2.0.0",
+    "@angular/core": "21.1.4",
+    "@preact/signals": "2.8.0",
+    "@reactively/core": "0.0.8",
+    "@solidjs/signals": "0.10.2",
+    "@vue/reactivity": "3.5.28",
+    "alien-signals": "3.1.2",
+    "compostate": "0.5.1",
+    "esbuild": "0.27.3",
+    "mobx": "6.15.0",
+    "mol_wire_lib": "1.0.1683",
+    "oby": "15.1.2",
+    "pota": "0.20.226",
+    "preact": "10.28.3",
+    "s-js": "0.4.9",
+    "signal-polyfill": "0.2.2",
+    "solid-js": "1.9.11",
+    "svelte": "5.51.1",
+    "typescript": "5.9.3",
+    "usignal": "0.10.0",
+    "vitest": "4.0.18",
+    "@isograph/pico-js": "90df01be267680bacbddff333a805cfcc6610a9b",
+    "@preact/signals-core": "1.13.0",
+    "r3_source_sha256": "d1408737380a8f2c717a11fc6182c23c81ddd6374331316b6a47493817b0027d"
+  },
+  "process_orders": {
+    "adapter": [
+      [
+        "alien-signals",
+        "angular-signals",
+        "compostate",
+        "mobx",
+        "r3",
+        "pico-js",
+        "preact-signals",
+        "reactively",
+        "s-js",
+        "solidjs",
+        "pota",
+        "svelte-v5",
+        "amadeus-it-group-tansu",
+        "vue",
+        "x-reactivity"
+      ],
+      [
+        "compostate",
+        "angular-signals",
+        "alien-signals",
+        "x-reactivity",
+        "vue",
+        "amadeus-it-group-tansu",
+        "svelte-v5",
+        "pota",
+        "solidjs",
+        "s-js",
+        "reactively",
+        "preact-signals",
+        "pico-js",
+        "r3",
+        "mobx"
+      ],
+      [
+        "preact-signals",
+        "reactively",
+        "s-js",
+        "solidjs",
+        "pota",
+        "svelte-v5",
+        "amadeus-it-group-tansu",
+        "vue",
+        "x-reactivity",
+        "alien-signals",
+        "angular-signals",
+        "compostate",
+        "mobx",
+        "r3",
+        "pico-js"
+      ],
+      [
+        "s-js",
+        "reactively",
+        "preact-signals",
+        "pico-js",
+        "r3",
+        "mobx",
+        "compostate",
+        "angular-signals",
+        "alien-signals",
+        "x-reactivity",
+        "vue",
+        "amadeus-it-group-tansu",
+        "svelte-v5",
+        "pota",
+        "solidjs"
+      ],
+      [
+        "amadeus-it-group-tansu",
+        "vue",
+        "x-reactivity",
+        "alien-signals",
+        "angular-signals",
+        "compostate",
+        "mobx",
+        "r3",
+        "pico-js",
+        "preact-signals",
+        "reactively",
+        "s-js",
+        "solidjs",
+        "pota",
+        "svelte-v5"
+      ]
+    ],
+    "native": [
+      [
+        "pico-js",
+        "alien-signals",
+        "preact-signals",
+        "r3"
+      ],
+      [
+        "alien-signals",
+        "r3",
+        "pico-js",
+        "preact-signals"
+      ],
+      [
+        "r3",
+        "preact-signals",
+        "alien-signals",
+        "pico-js"
+      ],
+      [
+        "preact-signals",
+        "pico-js",
+        "r3",
+        "alien-signals"
+      ],
+      [
+        "r3",
+        "preact-signals",
+        "alien-signals",
+        "pico-js"
+      ],
+      [
+        "preact-signals",
+        "pico-js",
+        "r3",
+        "alien-signals"
+      ],
+      [
+        "pico-js",
+        "alien-signals",
+        "preact-signals",
+        "r3"
+      ],
+      [
+        "alien-signals",
+        "r3",
+        "pico-js",
+        "preact-signals"
+      ]
+    ]
+  },
+  "lockfile_sha256": "b97891e7a8376d48c5c8db450f8970056577f74cb6520da84a494c11775db15f"
+}
