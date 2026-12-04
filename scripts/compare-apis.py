@@ -1,4 +1,4 @@
-"""Compare Pico, Alien and Preact on 20 upstream and 37 added workloads using native public APIs."""
+"""Compare Pico, Alien and Preact on 20 upstream and 38 added workloads using native public APIs."""
 import argparse
 import fcntl
 import hashlib
@@ -46,7 +46,7 @@ def main():
     modes.add_argument("--one-time-read-controls", action="store_true",
                         help="isolate cache lifetime, notification method and batching")
     modes.add_argument("--confirm-one-time-reads", action="store_true",
-                       help="run the full 90-case suite before the eight controls")
+                       help="run the full 91-case suite before the eight controls")
     parser.add_argument("--pico-entry", type=Path, default=ROOT / "vendor/pico-js/src/index.ts",
                         help="Pico module exposing the benchmark adapter API")
     args = parser.parse_args()
@@ -54,13 +54,13 @@ def main():
         from compare_native import compare
         compare(args.output.resolve(), args.pico_entry.resolve(), args.gate)
         return
-    flag, count = "--recommended", 57
+    flag, count = "--recommended", 58
     if args.with_api_variants:
-        flag, count = "--with-api-variants", 90
+        flag, count = "--with-api-variants", 91
     if args.one_time_read_controls:
         flag, count = "--one-time-read-controls", 8
     if args.confirm_one_time_reads:
-        flag, count = "--confirm-one-time-reads", 98
+        flag, count = "--confirm-one-time-reads", 99
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     with (out / "run.lock").open("a") as lock:

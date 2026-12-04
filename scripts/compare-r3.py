@@ -32,7 +32,7 @@ for engine in manifest["engines"]:
                 subprocess.run(cmd, stdout=stream, stderr=log, check=True)
     data = json.loads(tmp.read_text())
     rows = {r["test"]: r for r in data["rows"]}
-    assert len(rows) == len(data["rows"]) == (106 if engine == "r3" else 90)
+    assert len(rows) == len(data["rows"]) == (107 if engine == "r3" else 91)
     tmp.replace(dest)
     engines[engine] = rows, data["invalid"]
 

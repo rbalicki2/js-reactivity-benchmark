@@ -25,6 +25,7 @@ export interface GraphCase {
   name: string;
   iterations: number;
   checkSteps?: number;
+  readerRunsPerStep?: number;
   build(fw: ReactiveFramework, tick?: Tick): Operation | Skipped;
 }
 
@@ -530,6 +531,31 @@ function projection(
   };
 }
 
+export const responseBatch: GraphCase = {
+  name: "batchDistinctSources 256",
+  iterations: 256,
+  readerRunsPerStep: 1,
+  build(fw, tick) {
+    const inputs = Array.from({ length: 256 }, (_, i) => fw.signal(i));
+    let total = 0;
+    fw.effect((ctx) => {
+      tick?.("reader");
+      let sum = 0;
+      for (const input of inputs) sum += input.read(ctx);
+      total = sum;
+    });
+    return {
+      run(round) {
+        fw.withBatch(() => {
+          for (let i = 0; i < inputs.length; i++) inputs[i].write(round + i);
+        });
+        return total;
+      },
+      expected: (round) => 256 * round + (255 * 256) / 2,
+    };
+  },
+};
+
 function addedWorkloads(native: boolean): ReadonlyArray<GraphCase> {
   return [
     readers("move", native),
@@ -561,6 +587,7 @@ function addedWorkloads(native: boolean): ReadonlyArray<GraphCase> {
           projection(n, mode, native ? "native" : "effects"),
         ),
     ),
+    responseBatch,
   ];
 }
 

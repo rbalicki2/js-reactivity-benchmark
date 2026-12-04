@@ -46,7 +46,7 @@ def compare(out, pico_entry, gate):
             results = json.loads(subprocess.check_output([node, NATIVE / "measure.mjs", bundle, "--validate"]))
             (dest / "checks.json").write_text(json.dumps(results, indent=2))
             counts = [(r["test"], r["steps"], r["counts"].get("reader",0)) for r in results]
-            if len(counts) != 37 or (checks and checks != counts):
+            if len(counts) != 38 or (checks and checks != counts):
                 raise ValueError(f"Wrong result, workload or listener count in {engine}")
             checks = counts
             manifest["engines"][engine] = digest(bundle)
@@ -66,9 +66,9 @@ def compare(out, pico_entry, gate):
                     with tmp.open("w") as stream, dest.with_suffix(".log").open("w") as log:
                         subprocess.run([node,"--expose-gc", NATIVE / "measure.mjs", out / engine / "core.mjs",
                                         str(block)], stdout=stream, stderr=log, check=True)
-                    validate(tmp,engine,block,names,57)
+                    validate(tmp,engine,block,names,58)
                     tmp.replace(dest)
-                names, times = validate(dest,engine,block,names,57)
+                names, times = validate(dest,engine,block,names,58)
                 records[engine].append(times)
                 work = [r["work"] for r in json.loads(dest.read_text())["rows"][20:]]
                 normalized = [(r["operationsPerResult"],r["steps"],r["counts"].get("reader",0)) for r in work]

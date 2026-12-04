@@ -17,7 +17,7 @@ if (process.argv[3] === "--validate") {
     rows.push(row);
   });
   process.stderr.write = write;
-  assert.equal(new Set(rows.map((row) => row.test)).size, 57);
+  assert.equal(new Set(rows.map((row) => row.test)).size, process.argv.includes("--response-batch") ? 1 : 58);
   console.log(
     JSON.stringify({
       framework: name,

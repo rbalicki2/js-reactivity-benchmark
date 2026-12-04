@@ -11,10 +11,12 @@ const core = path.join(root, "packages/core");
 const require = createRequire(path.join(core, "package.json"));
 const ts = require("typescript"),
   esbuild = require("esbuild");
-const [engine, out, picoEntry] = process.argv.slice(2);
+const [engine, out, picoEntry, workloadFilter] = process.argv.slice(2);
 const pico = engine === "pico-js",
   alien = engine === "alien-signals";
-assert(pico || alien || engine === "preact-signals");
+const r3 = engine === "r3";
+const responseOnly = workloadFilter === "--response-batch";
+assert(pico || alien || engine === "preact-signals" || (r3 && responseOnly));
 const generated = path.join(out, "generated");
 const runtime = path.join(generated, "runtime.ts");
 const quote = JSON.stringify;
@@ -33,12 +35,12 @@ const library = pico
   ? picoEntry
   : alien
     ? require.resolve("alien-signals/esm")
-    : preactEntry();
+    : r3 ? path.join(core, "src/vendor/r3/index.ts") : preactEntry();
 const engineName = pico
   ? "pico-js"
   : alien
     ? "Alien Signals"
-    : "Preact Signals";
+    : r3 ? "r3" : "Preact Signals";
 const runtimeSource = pico
   ? `
 export {createSourceNode as source, createDerivedNode as derived, readSource, readDerived, readDerivedOutsideComputation as pull, retainDerivedNode as retain, releaseRetain as release, writeSource, startWriteBatch as begin, endWriteBatch as end, disposeAll as drain} from ${quote(library)};
@@ -57,7 +59,12 @@ export function withBuild(fn) { let value; scopes.push(effectScope(()=>{value=fn
 export function cleanup() { for(const stop of scopes) stop(); scopes.length=0; }
 export function drain() {}
 `
-    : `
+    : r3 ? `
+export {signal as source, read as value, setSignal as assign, computed as effect, stabilize as commit} from ${quote(library)};
+export function withBuild(fn) {return fn();}
+export function cleanup() {}
+export function drain() {}
+` : `
 export {signal as source, computed as derived, effect, batch} from ${quote(library)};
 export const owned=[], noop=()=>{};
 export function withBuild(fn) {return fn();}
@@ -67,12 +74,14 @@ export function drain() {}
 fs.writeFileSync(runtime, runtimeSource);
 
 function rawRead(kind, node, caller) {
+  if (r3) return `N.value(${node})`;
   if (!pico) return alien ? `${node}()` : `${node}.value`;
   if (caller)
     return `N.${kind === "source" ? "readSource" : "readDerived"}(${caller},${node})`;
   return kind === "source" ? `${node}.value` : `N.pull(${node})`;
 }
 function write(node, value) {
+  if (r3) return `N.assign(${node},${value})`;
   return pico
     ? `N.writeSource(${node},${value})`
     : alien
@@ -80,7 +89,7 @@ function write(node, value) {
       : `(${node}.value = ${value})`;
 }
 function own(handle) {
-  return alien ? handle : `N.owned.push(${handle})`;
+  return alien || r3 ? handle : `N.owned.push(${handle})`;
 }
 
 // These receivers are sources; the remaining named receivers are computeds.
@@ -237,6 +246,7 @@ function compile(file, source, checked = false) {
       return emit(fn.body);
     }
     const body = statements.map(emit).join("\n");
+    if (r3) return `{ ${body} N.commit(); }`;
     return !pico && !alien
       ? `N.batch(()=>{${body}})`
       : `{ N.begin(); ${body} N.end(); }`;
@@ -392,7 +402,10 @@ function compile(file, source, checked = false) {
 
 fs.writeFileSync(path.join(generated, "graphDefaults.ts"),
   'export { cases as graphCases, cases as idiomaticGraphCases } from "./timed";');
-const template = fs.readFileSync(path.join(here, "added.template.ts"), "utf8");
+const response = fs.readFileSync(path.join(here, "response-batch.template.ts"), "utf8");
+const template = responseOnly
+  ? response + "\nexport const cases=[responseBatch];"
+  : response + "\n" + fs.readFileSync(path.join(here, "added.template.ts"), "utf8");
 for (const checked of [false, true])
   fs.writeFileSync(
     path.join(generated, checked ? "checked.ts" : "timed.ts"),
@@ -416,7 +429,7 @@ const plugin = {
     });
     build.onLoad({ filter: /[/\\]benches[/\\].*\.ts$/ }, (args) => {
       const file = path.basename(args.path);
-      if (!stockFiles.has(file)) return;
+      if (responseOnly || !stockFiles.has(file)) return;
       const contents = compile(file, fs.readFileSync(args.path, "utf8"));
       fs.writeFileSync(path.join(generated, file), contents);
       return { contents, loader: "ts", resolveDir: path.dirname(args.path) };
@@ -443,9 +456,9 @@ const cases=timed.map((c,i)=>{
 });
 export function validate(){return cases.map(c=>({test:c.name,...checkGraphCase(fw,c)}));}
 export async function run(log){
-  await promiseDelay(0); await sbench(fw,log); await promiseDelay(1000);
+  ${responseOnly ? "" : `await promiseDelay(0); await sbench(fw,log); await promiseDelay(1000);
   await kairoBench(info,log); await cellxbench(info,log); await promiseDelay(1000);
-  await dynamicBench(info,log); await promiseDelay(1000);
+  await dynamicBench(info,log); await promiseDelay(1000);`}
   await graphBench(info,log,cases);
 }`;
 fs.writeFileSync(path.join(generated, "entry.ts"), entry);

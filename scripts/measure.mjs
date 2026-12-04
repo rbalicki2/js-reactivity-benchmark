@@ -6,6 +6,8 @@ import {
   ownedFieldCases,
   frameworkInfo,
   graphBench,
+  graphCases,
+  idiomaticGraphCases,
   runTests,
 } from "./core.mjs";
 
@@ -80,7 +82,13 @@ if (process.argv[2] === "--list") {
   };
   const controlsOnly = process.argv.includes("--one-time-read-controls");
   const confirmControls = process.argv.includes("--confirm-one-time-reads");
-  if (!controlsOnly) {
+  if (process.argv.includes("--response-batch")) {
+    const entry = frameworkInfo[index];
+    const cases = entry.framework.synchronousValueSubscriptions ? idiomaticGraphCases : graphCases;
+    const response = cases.filter(c => c.name === "batchDistinctSources 256");
+    assert.equal(response.length, 1);
+    await graphBench([entry], record, response);
+  } else if (!controlsOnly) {
     const mode = process.argv.includes("--recommended") ? "recommended" : "compatibility";
     await runTests([frameworkInfo[index]], record, mode);
   }

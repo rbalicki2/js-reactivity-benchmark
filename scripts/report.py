@@ -45,8 +45,8 @@ def check_record(path, name, block, expected):
     data = load(path)
     rows = data["rows"]
     names = [r["test"] for r in rows]
-    if (data["framework"] != name or data["block"] != block or len(set(names)) != 57
-            or len(rows) != 57 or (expected and names != expected)):
+    if (data["framework"] != name or data["block"] != block or len(set(names)) != 58
+            or len(rows) != 58 or (expected and names != expected)):
         raise ValueError(f"Incomplete or different workloads for {name} in block {block}")
     if not set(data["invalid"]).issubset(names):
         raise ValueError(f"Unmapped assertion failure in {path}")

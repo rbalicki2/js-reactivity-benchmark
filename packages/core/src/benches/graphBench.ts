@@ -41,6 +41,8 @@ export function checkGraphCase(fw: ReactiveFramework, c: GraphCase) {
               value,
           );
       }
+      if (c.readerRunsPerStep !== undefined && counts.reader !== steps * c.readerRunsPerStep)
+        throw new Error(fw.name + " / " + c.name + ": expected " + (steps * c.readerRunsPerStep) + " committed reads, got " + counts.reader);
       const timedPhaseCounts = { ...counts };
       graph.checkAfterWrites?.(steps);
       return { counts: timedPhaseCounts, steps };

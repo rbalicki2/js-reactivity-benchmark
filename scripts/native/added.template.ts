@@ -338,4 +338,5 @@ export const cases = [
   ...["rare", "always", "rare + local", "stable + local"].flatMap((mode) =>
     [1, 10, 100, 1000].map((n) => projection(n, mode)),
   ),
+  responseBatch,
 ];
