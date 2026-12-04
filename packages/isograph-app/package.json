@@ -1,0 +1,11 @@
+{
+  "name": "isograph-app-benchmark",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@preact/signals-core": "1.14.5",
+    "alien-signals": "3.2.1",
+    "esbuild": "0.27.3"
+  }
+}

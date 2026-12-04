@@ -8,7 +8,7 @@ The adapter suite runs Alien Signals, Angular Signals, Compostate, MobX, Pico, P
 
 ## Results
 
-The [Pico benchmark results](results/published/README.md) collect the adapter ranks, Isograph application results, direct API comparisons and r3 eligibility checks.
+The [Pico benchmark results](results/published/README.md) collect the adapter ranks, Isograph application results, direct API comparisons and r3 eligibility checks. The [Isograph application driver and fixtures](packages/isograph-app/README.md) run those application scenarios against Preact Signals Core, Alien Signals, and Pico.
 
 The published run used Node 24.12.0 on an Apple M5 Pro. The environment records the exact library versions, including [the Pico source measured in this run](vendor/pico-js/README.md).
 

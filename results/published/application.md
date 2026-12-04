@@ -1,5 +1,7 @@
 # Isograph application comparison
 
+[Run these scenarios locally with Preact, Alien, or Pico](../../packages/isograph-app/README.md).
+
 Pico `26644a430` (same benchmarked engine as `4c24542d7`), Alien Signals 3.2.1, Preact Signals Core 1.14.5. The timed app and projection cases use five fresh-process blocks, ten for S15a. The reactivity suites use ten rounds. An em dash indicates an unavailable measurement. Cells labeled `n=1` have no confidence interval.
 
 🟢 favors Pico and 🔴 favors the competitor on measured costs. Cold is the first event; warm p50/p95 are the within-process median and 95th-percentile event durations. Each change compares the two unrounded process medians. Brackets show pointwise 95% intervals from jointly resampled blocks. A signed net heap change, checksum, workload count, or time to failure has no favorable direction. ¹ marks a difference in original units when the relative bootstrap can have a zero denominator. Application, projection, instrumented and forced-GC cases use five matched processes per engine, or ten for S15a. Suite cases use ten. Individual metrics have fewer observations when the driver could not record a value.
