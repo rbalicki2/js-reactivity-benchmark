@@ -10,9 +10,9 @@ The adapter suite runs Alien Signals, Angular Signals, Compostate, MobX, Pico, P
 
 The [Pico benchmark results](results/published/README.md) collect the adapter ranks, Isograph application results, direct API comparisons and r3 eligibility checks.
 
-The published run used Node 24.12.0 on an Apple M5 Pro. The environment records the exact library versions, including [the Pico source measured in this run](vendor/pico-js/README.md).
+The published run used Node 24.12.0 on an Apple M5 Pro. The environment records the exact library versions, including [the Pico source measured in this run](https://github.com/isographlabs/isograph/tree/088e3e0b184f3b6642c418cd9f8e1c902a8a2fd8/libs/pico-js/src).
 
-The adapter runner executes all 57 workloads against 15 libraries. The bars show median milliseconds across five fresh Node processes per library. Each workload has its own linear scale. Shorter bars mean faster execution. The full results include every workload, the reason for each missing time and the Node and package versions used in the run. [Adapter results](results/published/adapters.md) · [Exclusions](results/published/exclusions.csv) · [Environment](results/published/environment.json)
+The published adapter run measured 57 workloads against 15 libraries. The bars show median milliseconds across five fresh Node processes per library. Each workload has its own linear scale. Shorter bars mean faster execution. The full results include every workload, the reason for each missing time and the Node and package versions used in the run. [Adapter results](results/published/adapters.md) · [Exclusions](results/published/exclusions.csv) · [Environment](results/published/environment.json)
 
 <!-- adapter:start -->
 
@@ -893,7 +893,7 @@ The adapter runner executes all 57 workloads against 15 libraries. The bars show
 
 <!-- adapter:end -->
 
-The native runner measures Alien Signals, Pico and Preact Signals Core on the same 57 workloads. It uses each library’s public API directly inside the timed code. Its six process blocks cover every ordering of the three libraries. The native charts show median times. The pairwise report includes intervals for all three library pairs. Adapter and native timings appear in separate reports because adapter calls can change the cost of a read or write. [Native results](results/published/native.md) · [Pairwise comparisons](results/published/native-pairs.csv) · [Native API choices](scripts/native/README.md)
+The published native run measured Alien Signals, Pico and Preact Signals Core on the same 57 workloads. It uses each library’s public API directly inside the timed code. Its six process blocks cover every ordering of the three libraries. The native charts show median times. The pairwise report includes intervals for all three library pairs. Adapter and native timings appear in separate reports because adapter calls can change the cost of a read or write. [Native results](results/published/native.md) · [Pairwise comparisons](results/published/native-pairs.csv) · [Native API choices](scripts/native/README.md)
 
 <!-- native:start -->
 
