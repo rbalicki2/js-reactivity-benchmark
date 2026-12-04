@@ -7,5 +7,5 @@
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "license": "MIT",
-  "upstreamRevision": "088e3e0b184f3b6642c418cd9f8e1c902a8a2fd8"
+  "upstreamRevision": "90df01be267680bacbddff333a805cfcc6610a9b"
 }
